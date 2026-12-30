@@ -192,7 +192,7 @@ v1.0.3 (2026-11-19)
 
     * 상단 파일 로드 바에서 1. A2L (.a2l) 불러오기, 1-1. Helper L2 로드, 1-2. Helper L4 로드를 나란히 배치하고, 이어서 2. CAN DBC (.dbc) 불러오기, 3. Excel (.xlsx/.csv) 불러오기, 4. Override 폴더 스캔 (\*\_Override.c)을 배치.
 
-    * 새로운 데이터 사전 구조에 맞춰 전체 신호, A2L (L2·L4 Helper), DBC 수신 (Rx), DBC 송신 (Tx), Plant Model (SIL·HIL), Override 매핑됨 아키텍처 분류 필터 탭 제공.
+    * 새로운 데이터 사전 구조에 맞춰 전체 신호, A2L (L2·L4 Helper), DBC 수신 (Rx), DBC 송신 (Tx), Plant model (SIL·HIL), Override 매핑됨 아키텍처 분류 필터 탭 제공.
 
 14. A2L 신호, Helper L2/L4 및 \*\_Override.c 기반 Override 자동 생성
 
@@ -216,7 +216,7 @@ v1.0.3 (2026-11-19)
 
     * 배열 신호를 tsWrite할 때 OL{prefix}*{signalname}\[0\] \~ OL{prefix}*{signalname}\[size-1\]에는 사용자가 원하는 {Value}를 일괄 tsWrite하고, Swt{prefix}\_{signalname}는 Enable Switch 개념으로 배열 없이 항상 1(또는 설정된 Swt 값)로 함께 tsWrite.
 
-    * 모든 A2L Override 신호는 MODEL-KEY = Plant Model을 사용하며 SIL 환경 전용으로 동작.
+    * 모든 A2L Override 신호는 MODEL-KEY = Plant model을 사용하며 SIL 환경 전용으로 동작.
 
 19. 5. Override 매핑 UI 경계 및 컨트롤 명칭 규칙 (2. 신호 사전 & 5. PKG 변환 공통):
 
@@ -242,7 +242,7 @@ v1.0.3 (2026-11-19)
 
 22. Rx 신호 Override 자동 생성 및 Global Mapping 연동:
 
-    * 모든 Rx 신호에 대해 OL\_{CanSignal} 및 Swt\_{CanSignal} 오버라이드 신호 자동 생성 (MODEL-KEY = Plant Model, SIL/HIL 공통 사용).
+    * 모든 Rx 신호에 대해 OL\_{CanSignal} 및 Swt\_{CanSignal} 오버라이드 신호 자동 생성 (MODEL-KEY = Plant model, SIL/HIL 공통 사용).
 
     * SIL Override Path (기본값): Plant model/OL\_{CanSignal}로 자동 생성.
 
@@ -376,7 +376,7 @@ v1.0.3 (2026-11-19)
 
       * PTC Test Suite 임포트 데이터나 IT 대량 신호 자동 생성 TC의 11. Test Environment(tc.environment)에 "HIL" 또는 "HIL SIL"이 포함되어 있더라도, 스튜디오의 타겟 실행 환경 / PKG 변환 타겟 (state.targetEnv: 기본값 SIL)을 최우선 기준으로 적용하여 SIL 모드에서 A2L Override가 누락되거나 원본 A2L 신호(xaMeas\*)를 직접 Write하려던 문제를 원천 해결.
 
-      * SIL 모드에서 Set {A2lSignal} to {Value}(또는 Helper $shift_type$) 작성 시 <MAPPING-ITEM>(CATEGORY=OpenLoop, MODEL-KEY=Plant Model, OL{prefix}*{sig} / Swt{prefix}*{sig})과 <TESTSTEP name="TsWrite">가 100% 생성되도록 보장.
+      * SIL 모드에서 Set {A2lSignal} to {Value}(또는 Helper $shift_type$) 작성 시 <MAPPING-ITEM>(CATEGORY=OpenLoop, MODEL-KEY=Plant model, OL{prefix}*{sig} / Swt{prefix}*{sig})과 <TESTSTEP name="TsWrite">가 100% 생성되도록 보장.
 
     * DBC Override 신호 HIL / SIL 무관 상시 Enable 및 OL\_{CanSignal}\_Swt 상시 Enable:
 
@@ -495,7 +495,7 @@ v1.0.3 (2026-11-19)
 
 * 7. Test Flow 및 8. Evaluation Criteria 에디터에서 Signal read 입력 중이거나 자동완성에서 Signal read {Signal} 선택 직후 {Signal} 후보 드롭다운이 즉시 표시되도록 개선하였습니다.
 
-* splitScriptIntoFlowAndCrit 실행 시 마지막 줄 끝의 공백("Signal read ")이 제거되지 않도록 보존하고, A2L · DBC · Plant Model 신호뿐만 아니라 등록된 Override 신호(OL..., Swt...) 도 {Signal} 자동완성 목록에서 즉시 검색·선택할 수 있도록 인덱싱을 확장하였습니다.
+* splitScriptIntoFlowAndCrit 실행 시 마지막 줄 끝의 공백("Signal read ")이 제거되지 않도록 보존하고, A2L · DBC · Plant model 신호뿐만 아니라 등록된 Override 신호(OL..., Swt...) 도 {Signal} 자동완성 목록에서 즉시 검색·선택할 수 있도록 인덱싱을 확장하였습니다.
 
 2. Signal read {Signal} 사용 시 <TRACE-RECORDING> 하위 <SIGNAL-GROUPS> 신호 자동 추가
 
@@ -511,7 +511,7 @@ v1.0.3 (2026-11-19)
 
   1. A2L 신호: TCU-XCP
 
-  2. 오버라이드(Override) 신호 및 Plant Model 신호: Plant model
+  2. 오버라이드(Override) 신호 및 Plant model 신호: Plant model
 
   3. BUS (DBC) 신호: A-CAN 또는 EOP-CAN
 
@@ -551,7 +551,7 @@ v1.0.3 (2026-11-19)
 
 2. 사전 책갈피(Bookmark) 탭 컨셉 및 컨텍스트 기능 연동
 
-* 우측 Main 컬럼 상단에 전체 · A2L · DBC · Override · Plant Model · + 수동 등록 책갈피 탭을 배치하였습니다:
+* 우측 Main 컬럼 상단에 전체 · A2L · DBC · Override · Plant model · + 수동 등록 책갈피 탭을 배치하였습니다:
 
   * A2L 책갈피: ECU-KEY 일괄적용, A2L 버전, Helper 샘플(.xlsx) 컨텍스트 바 표시 + A2L 신호만 필터링
 
@@ -586,7 +586,7 @@ v1.0.3 (2026-11-19)
 
 * A2L Signal, resolution, offset 엑셀(.xlsx) 및 텍스트(.csv) 추출: A2L COMPU_METHOD(COEFFS_LINEAR, COEFFS) 파싱 및 원클릭 추출 버튼 추가
 
-* 전체 "Plant Model" → "Plant model" 텍스트 일괄 변경
+* 전체 "Plant model" → "Plant model" 텍스트 일괄 변경
 
 * DBC SIL Read 경로 포맷 변경: CAN\_{CAN_NUM}*{CANID_hexa}*{CAN_MSG}\_{CAN_SIGNAL} (CAN1=0, CAN2=1, 4자리 소문자 Hex 0x010d, 예: CAN_0_0x010d_CAN_MSG_CAN_Signal)
 
@@ -1764,9 +1764,9 @@ v1.0.14 (2026-11-21)
    * buildTsRestoreXmlStep(stepId, mappingRef) 추가 (<TESTSTEP id="..." xsi:type="tsRestore"><MAPPING-REF xsi:type="string">{SIGNAL}</MAPPING-REF></TESTSTEP>).
    * TC 내에서 직접 tsWrite된 모든 A2L Calibration(CHARACTERISTIC / AXIS_PTS) 신호를 중복 없이 수집하여, Post Conditions에 Reset Override / Reset overwrite / Reset Overrides / Reset overwrites가 있을 때 ① OL 신호 0 리셋 → ② Swt 신호 0 리셋 → ③ A2L Calibration 신호 tsRestore 순으로 자동 생성.
 v1.0.15 (2026-11-21)
-* Post Conditions Reset Override 3단계 — Plant Model 신호 기본값 복원(tsRestore, Driver_ 제외) 추가:
-   * TC 내에서 tsWrite된 Plant Model 신호(isPlantModelSignal / mappingType === "MODEL")를 중복 없이 수집하되, "Driver_"로 시작하는 신호(예: Driver_AccelPedal, Driver_BrakePedal)는 Reset 대상에서 제외.
-   * Post Conditions Reset Override 실행 순서: ① OL 신호 0 리셋(tsWrite) → ② Swt 신호 0 리셋(tsWrite) → ③ A2L Calibration 신호 복원(tsRestore) → ④ Plant Model 신호 복원(tsRestore, Driver_* 제외).
+* Post Conditions Reset Override 3단계 — Plant model 신호 기본값 복원(tsRestore, Driver_ 제외) 추가:
+   * TC 내에서 tsWrite된 Plant model 신호(isPlantModelSignal / mappingType === "MODEL")를 중복 없이 수집하되, "Driver_"로 시작하는 신호(예: Driver_AccelPedal, Driver_BrakePedal)는 Reset 대상에서 제외.
+   * Post Conditions Reset Override 실행 순서: ① OL 신호 0 리셋(tsWrite) → ② Swt 신호 0 리셋(tsWrite) → ③ A2L Calibration 신호 복원(tsRestore) → ④ Plant model 신호 복원(tsRestore, Driver_* 제외).
 
 ## v1.0.16 (2026-11-21)
 - **A2L Calibration `XACCESS` 매핑 분리 및 `<RASTER>` 생략**:
@@ -1940,14 +1940,238 @@ v1.0.15 (2026-11-21)
   - 테이블 스크롤 영역의 최대 높이를 `max-h-[560px]` → **`max-h-[340px]`**로 축소해 페이지를 끝까지 내리지 않고도 화면 안에서 바로 가로 스크롤바를 조작할 수 있도록 개선.
   - 헤더·검색 바·테이블 셀(`py-2.5 px-3` → `py-1 px-2`)·페이지네이션 바의 전체 패딩과 마진을 슬림하게 축소하고, 빈 Target Path(ETAS/dSPACE) 줄을 생략해 행 높이를 절반 수준으로 압축.
 
+
 ## v1.0.37 (2026-11-25)
-- **2. 신호 사전 `4. Plant (.m·.xam)` 카드 세로 높이 확대**:
-  - `#sigCardPlantModel`에 `min-height: 156px` 플렉스 레이아웃을 적용하고 `#loadedFileListPlant` 높이를 `max-height: 3.2rem` → `min-height: 6.2rem` / `max-height: 14rem`으로 확장해 여러 Plant model 파일(SIL / HIL:dSPACE / HIL:ETAS)을 여유롭게 확인 가능하도록 개선.
-- **2. 신호 사전 좌측 Nav 로드된 파일 기본 접힘 상태 & 전체 파일명 표시**:
-  - `renderLoadedFilesManager()` 및 `renderOverrideExceptionNavStatus()`에서 모든 로드된 파일 항목을 기본적으로 접힌 상태(`window.__expandedLoadedFileIds` 빈 Set)로 렌더링.
-  - 접힌 상태에서는 태그·건수·버튼을 숨기고 파일명만 줄바꿈(`white-space: normal; word-break: break-all; overflow-wrap: anywhere`)으로 잘림 없이 전체 표시.
-  - 파일명을 클릭(또는 Enter/Space)해 펼쳤을 때만 환경/슬롯 태그, 건수, `교체`/`삭제` 액션 버튼이 표시되도록 구현.
-- **PTC ID Import 동작 복구 (`v50.88` 검증 경로 복원 + 기존 TC 보존)**:
-  - 내장 `ptc_local_bridge.py` (`v1.0.37`) 및 `runUtility4PtcIdImport`에 `v50.88`의 단발성 `im issues --queryDefinition=((field[Document ID]=...) and (field[Category]=Functional Test)) --fields=... --delim=\t --showRichContent --batch` → `(field[Document ID]=...)` → `im viewissue --showRichContent --batch` 빠른 조회 흐름을 복원.
-  - `classifyPtcItemMeta` 및 `applyParsedPtcListToStudio`의 과도한 `Functional Test` 카테고리 거절 로직을 완화해 단일/다중 TC 및 커스텀 카테고리 TC가 정상 Import되도록 수정.
-  - `applyParsedPtcListToStudio`에서 `isSuiteReplace = false`로 고정해 PTC ID / TS ID Import 시 기존 `state.testCases`가 삭제되지 않고 ID 기준 병합(기존 갱신·신규 추가)되도록 보장.
+- **`{Alphabet}` / `{STRING}` 문법 플레이스홀더 구현 및 `TsBlock` 연동**:
+  - `compileGrammarRegex`에 `{Alphabet}` 및 `{STRING}` 토큰(`(.+?)`)을 정식 지원하여 사용자 정의 문법(예: `##{Alphabet}`, `{Alphabet}`, `Note {Alphabet}` 등)이 일반 문자열로 정확히 파싱되도록 구현.
+  - `.pkg` XML 생성(`TsBlock`), Python 코드 미리보기(`CreateTsBlock`), PKG 구조 트리 미리보기, 패키지 호출 후보 추출에서 `t.ALPHABET` / `t.STRING` 문자열을 그대로 `TsBlock` 제목으로 반영하도록 연동.
+
+
+## v1.0.38 (2026-11-25)
+- **Workspace JSON 저장 파일명·버전 자동 연동**: `#btnSaveWorkspace`가 고정 `v1.08` 대신 현재 스튜디오 버전(`#badgeAdminSyncState`)을 자동 참조하여 `ecu_test_admin_v1.0.38.json` 및 `version: "1.0.38"`로 저장되도록 개선.
+- **Signal vs Signal MultiCheck 초기값 `0` 복원**: `<VARIABLES>` 생성 시 `varInitialZeroSet`(Signal vs Signal 비교용 `v_{SIGNAL2}`) 변수는 `<DEFAULT-VALUE xsi:type="value"><DATA xsi:type="integer">0</DATA></DEFAULT-VALUE>`로 복원하고, 시간 격리 변수(`t_trace_0`, `t_condN_*`)는 `xsi:type="undefined"` 유지.
+- **ECU-TEST `2021.3` 호환성 패키지 `<MAPPING-ITEM>` 전면 제거**: `2021.3` 선택 시 모든 `<MAPPING-ITEM>`을 생략하고 빈 `<MAPPING format-rev="1" xsi:type="localMappingSpace"/>`만 출력하도록 수정.
+- **`#condN` 시간 구간 격리 2단계(+시간 저장 스텝) 세분화 디버그 모드 및 `manualExpression` 적용**:
+  - `buildTsCalculationSaveOnlyXmlStep`에서 Python 수식(`__import__('time').monotonic()` 등)이 `valueBaseExpression` 문자열 리터럴 대신 `xsi:type="manualExpression"` (`<TEXT>`)으로 생성되도록 개선.
+  - `.pkg` 생성 모달의 `#condN 시간 구간 격리` 하위에 `1단계 / 2-A(상수 0.0) / 2-B(manualExpression 1개) / 2-C(기존 valueBaseExpression 1개) / 2-D(전 구간 시간 저장) / 전체` 세분화 디버그 선택기(`#selPkgCondIsoDebugSubStage`) 추가.
+
+
+## v1.0.39 (2026-11-25)
+- **ECU-TEST `2021.3` 호환성 `.pkg` XML 스키마 정식 반영**:
+  - `<TRACE-RECORDING>`: `2021.3` 선택 시 `format-rev="2"` 적용 (`2024.3`은 `format-rev="4"` 유지).
+  - `TsPrecondBlock`: `format-rev="3"` 유지 확인.
+  - 패키지 호출 스텝: `2021.3` 선택 시 `tsPackageCall` 대신 `<TESTSTEP format-rev="2" xsi:type="tsPackage">` + `<PACKAGE-REFERENCE format-rev="1" xsi:type="valueBaseExpression">` + `<PARAM-ASSIGNMENTS/>` + `<ALTERNATIVE-MAPPING-SPACE format-rev="1" xsi:type="mappingSpace"/>` 양식 생성.
+  - `tsWrite` & `tsRead`: `2021.3` 선택 시 내부 `valueBaseExpression`(`DATA`, `VALUE`, `TOLERANCE`, `TIME`)에 `format-rev="1"` 적용 및 스칼라 `tsRead` `<METRIC>` 내 `<Z-UNIT xsi:type="string">u_none</Z-UNIT>` 포함.
+
+
+## v1.0.40 (2026-11-25)
+- **ECU-TEST `2021.3` 호환성 `<MAPPING-ITEM>` 처리 정교화**:
+  - `2021.3` 선택 시 신호(`usedSignals`) 및 Override(`usedOverrideItems`)의 `<MAPPING-ITEM>`은 정상 유지하고, `tsPackage`가 `<PACKAGE-REFERENCE>`로 직접 경로를 참조하는 **Sub-Package(`xaPackage`)의 `<MAPPING-ITEM>`만 선택적으로 제외**하도록 수정.
+
+## v0.0.3 (2026-11-25) [v0.0.2 + v1.0.37~1.0.40 통합 병합 & #condN 2단계 세분화 디버거]
+- **`v1.0.37 ~ v1.0.40` 변경 사항 전체 통합 병합**:
+  - `{Alphabet}` / `{STRING}` 일반 문자열 플레이스홀더(`TsBlock` 제목 연동) 유지.
+  - Workspace JSON 저장 시 현재 스튜디오 버전 자동 연동(`#btnSaveWorkspace`).
+  - Signal vs Signal MultiCheck 초기값 `0` 복원(`varInitialZeroSet` → `xsi:type="value"` `0`, 시간 격리 변수는 `undefined` 유지).
+  - ECU-TEST `2021.3` 호환성 `.pkg` XML 스키마 정식 반영(`TRACE-RECORDING format-rev="2"`, `tsPackage` + `<PACKAGE-REFERENCE format-rev="1">`, `tsWrite`/`tsRead` `valueBaseExpression format-rev="1"` + `u_none`, Sub-Package `xaPackage` `<MAPPING-ITEM>`만 선택적 제외).
+- **기존 `v1.0.37`(본 세션) 및 `v0.0.1` Auto-TA Draft 기능 통합 및 문법 확정**:
+  - 신호사전 `4. Plant (.m·.xam)` 카드 세로 높이 확대(`#sigCardPlantModel`, `#loadedFileListPlant`), 좌측 Nav 로드된 파일 기본 접힘 + 전체 파일명 줄바꿈 표시(펼침 시 교체/삭제 버튼 표시), PTC ID Import 복구(`v50.88` 빠른 경로 + 기존 TC 보존).
+  - **`Condition check {STRING} : {SIGNAL} {OP} {VALUE}`** 문법 확정(`GRAM_CONDITION_CHECK`): Test Step에는 설명 블록 + 평가 없는 `tsRead({SIGNAL})`, Auto-TA에는 `Calculate({STRING} = {SIGNAL} {OP} {VALUE})`, `cond{N}`/`crit{N}` 저장, `#Cond/Crit{N}` Plot 및 `Review` 시나리오 Plot 구성.
+- **`#cond{N}` 시간 구간 격리 2단계(`TsCalculation`) 원인 규명용 5종 세분화 디버거 구현**:
+  - `2A` (`_isoS2A_const_rev3.pkg`): `TsCalculation` (`format-rev="3"`) + `VARIABLE-REFS` + 상수 `0.0`
+  - `2B` (`_isoS2B_const_rev2.pkg`): `TsCalculation` (`format-rev="2"`) + `VARIABLE-REFS` + 상수 `0.0`
+  - `2C` (`_isoS2C_funcAst.pkg`): `TsCalculation` (`format-rev="3"`) + `VARIABLE-REFS` + 네이티브 XML AST (`functionBaseExpression` `time.monotonic()`)
+  - `2D` (`_isoS2D_manualExpr.pkg`): `TsCalculation` (`format-rev="3"`) + `VARIABLE-REFS` + `manualExpression` (`<TEXT>`)
+  - `2E` (`_isoS2E_noVarRef.pkg`): `TsCalculation` (`format-rev="3"`) + `VARIABLE-REFS` 제거 + 상수 `0.0`
+  - 모달에 **`2A~2E 5종 받기`** 및 **`1~3단계 받기`** 일괄 다운로드 버튼 추가.
+
+## v0.0.4 (2026-11-25) [Override 예외 적용 · Condition check 입력/표시 · __import__('time').monotonic() AST 수정]
+- **Override 예외 엑셀(1순위) 즉시 반영 수정**:
+  - `resolveA2lWriteOverride()`에서 `overrideExceptionMap`을 Plant model 조기 반환보다 최우선으로 조회하고 SIL/HIL 환경 및 Helper명/대소문자까지 매칭하도록 수정.
+  - `applyOverrideExceptionGrid()`에서 로드된 예외 항목을 `state.signalOverrideMap`(`sourceType: "OVERRIDE_EXCEPTION"`)에도 동시 동기화하고 캐시를 초기화해 신호사전 테이블·Override 모아보기·PKG Export에 즉시 적용되도록 수정.
+- **`Condition check {STRING} : {SIGNAL} {OP} {VALUE}` 입력·자동완성 및 Test Step 표시 수정**:
+  - `canonicalStepText` 치환 정규식에 `{STRING}`/`{ALPHABET}`/`{PACKAGE}`를 포함하고 `localStorage` 캐시된 `GRAM_CONDITION_CHECK` 패턴도 `{STRING}`으로 자동 마이그레이션해 Test Step에 `"Condition check A : ..."`가 정확히 표시되도록 수정.
+  - 자동완성에서 `Condition check` 선택 시 `"Condition check "`만 삽입해 `{STRING}` 입력을 바로 받고, `:` 입력 후 `{SIGNAL}` 자동완성 → 신호 선택 후 `{OP}`(`==`, `!=`, `>=`, `<=`, `>`, `<`) 자동완성 → `{VALUE}` 입력으로 이어지도록 개선.
+- **`#cond{N}` 구간 격리 `time` 변수 미정의 오류 수정**:
+  - `buildTsCalculationSaveOnlyXmlStep`의 `func_ast` 네이티브 XML AST에서 미선언 `time` 변수 대신 Python 내장 `__import__('time').monotonic()`(`functionBaseExpression` + `<ARGUMENTS>`)을 호출하도록 수정.
+
+## v0.0.5 (2026-11-25) [ECU-TEST 2021.3 TsPrecondBlock format-rev="2" 적용]
+- **ECU-TEST `2021.3` 호환성 수정**: `TsPrecondBlock`의 `format-rev`를 `2021.3` 선택 시 `format-rev="2"`로 출력하도록 변경 (`2024.3`은 `format-rev="3"` 유지).
+
+## v0.0.6 (2026-11-25) [#condN 구간 격리 변수 tracing="true" 및 TA TC Variables 매핑]
+- **`<VARIABLES>` 트레이싱 활성화**: `#cond{N}` 구간 격리 변수(`t_trace_0`, `t_cond{N}_start`, `t_cond{N}_end`) 선언 시 `<VARIABLE format-rev="1" tracing="true" xsi:type="variable">` 속성을 자동 추가.
+- **TA `<VIRTUAL-SIGNALS>` 자동 매핑 (`TC Variables`)**: `generateTaXmlContent()`에 `tracedTcVariables`를 전달해 각 구간 격리 변수를 `<SOURCE-TYPE>RECORDING-GROUP</SOURCE-TYPE>` · `<SOURCE-REF>TC Variables</SOURCE-REF>`로 자동 매핑하여 TA 수식에서 즉시 참조 가능하도록 수정.
+
+## v0.0.7 (2026-11-25) [TA Plot isTraceStepSignal="False" 및 2021.3 TA valueBaseExpression format-rev="1" 적용]
+- **TA Plot 매핑 변수 `isTraceStepSignal="False"` 수정**: `A`, `B`, `C`, `cond{N}`, `crit{N}` 등 `Calculate`로 저장·매핑된 변수는 `<ENTITY format-rev="2" isTraceStepSignal="False" xsi:type="plotSignalEntity">`로 출력하도록 수정 (`*_Min`/`*_Max`만 `True` 유지).
+- **ECU-TEST `2021.3` TA XML `valueBaseExpression` 호환성 적용**: `generateTaXmlContent()` 내부의 `plotItem`(`MAX-NUMBER`, `EXPAND-XLIMITS-LEFT`, `EXPAND-XLIMITS-RIGHT`), `triggerBlock`(`TRIGGER-MODE`, `TRIGGER-START-OFFSET`, `TRIGGER-STOP-OFFSET`, `REPORT-MAX-NUMBER`), `CalculateMinMax` 등 18곳의 `valueBaseExpression`에 `2021.3` 선택 시 `format-rev="1"`을 적용 (`2024.3`은 `format-rev="2"` 유지).
+
+## v0.0.8 (2026-11-25) [ECU-TEST 2021.3 Plot ENTITY format-rev="1" 적용]
+- **ECU-TEST `2021.3` Plot `plotSignalEntity` 호환성 수정**: `<ENTITY format-rev="..." xsi:type="plotSignalEntity">`의 `format-rev`를 `2021.3` 선택 시 `format-rev="1"`로 출력하도록 변경 (`2024.3`은 `format-rev="2"` 유지).
+
+## v0.0.9 (2026-11-26) [신호 사전 테이블 Override 예외(1순위) 우선 표시 수정]
+- **신호 사전 테이블(`#signalTableBody`) 예외 Override 우선 표시**: `getSignalEffectiveOverrideInfo()`에서 `state.overrideExceptionMap`을 최우선 조회(ASW명·Helper명·대소문자 매칭)해 기본 `A2L_1/2/3`/`DBC_RX` 대신 예외 처리된 Value/Swt 신호가 표시되도록 수정.
+- **`예외 1순위 [Override 예외]` 배지 추가**: 신호 사전 테이블 Override 컬럼에 로즈 컬러의 `예외 1순위 [Override 예외]` 배지와 예외 OL/Swt/Target Path가 출력되도록 개선.
+
+## v0.0.10 (2026-11-26) [Condition check `~{Name}` → `Not_{Name}` 변수 자동 변환 저장]
+- **`Condition check ~A : {SIGNAL} {OP} {VALUE}` 변수명 안전 변환**:
+  - `~` 접두어가 포함된 조건(예: `~A`)을 Auto-TA `Calculate` 변수로 저장할 때 특수문자 `~` 대신 **`Not_A`**(`Not_{Name}`)로 저장하고 수식은 `not(({SIGNAL} {OP} {VALUE}))`로 생성하도록 수정.
+  - `TriggerBlock`, `cond{N}`, `Plot_CondCrit{N}`, `Plot_Review`, `<VIRTUAL-SIGNALS>`, PKG 구조 트리·Python 미리보기까지 모두 `Not_A` 변수명으로 일관되게 연동.
+
+## v0.0.11 (2026-11-26)
+- **전체 "Plant model" 표기 통일 및 런타임 강제 정규화**:
+  - HTML(`ecu_test_integrity_admin.html`) 및 요구사항 이력 문서(`Test_Case_Editor_Requirements_History.md`) 전체에서 대문자 `M`으로 표기되어 있던 모든 잔존 문자열을 `"Plant model"`로 전수 일괄 교정.
+  - 기존 브라우저 `localStorage`, Workspace JSON 임포트, `.xam` 파싱, Override UI 입력 및 `.pkg` XML `<MODEL-KEY>` 출력 경로에 `normalizePlantModelKey()` / `normalizePlantModelInState()` 정규화 로직을 적용하여, 과거 저장 데이터나 외부 설정에 대소문자 오기가 포함되어 있어도 런타임 및 XML 출력 시 항상 `"Plant model"`로 강제 통일되도록 보강.
+
+## v0.0.12 (2026-11-26) [Condition check `~A` → `not(A)` 재사용 · `Def` Episode 최상단 이동 · Plot `separate` 분리 · `#Cond/Crit{N}` Plot `#Crit` 하위 중첩]
+- **`Condition check ~A` 변수 재사용 (`Not_A` 제거, `not(A)` 적용, Test Step `~A` 유지)**:
+  - `Condition check ~A : {SIGNAL} {OP} {VALUE}`(및 이미 정의된 `A`를 참조하는 `Condition check ~A`) 작성 시 별도의 `Not_A` 변수를 생성하지 않고 기존 신호 `A`를 그대로 저장·재사용하며, Trigger/Cond 수식에서는 `not(A)`(Stop 조건은 `A`)로 평가하도록 변경.
+  - Test Step(`TsBlock`) 및 PKG 트리/Python 미리보기의 액션 텍스트에는 기존과 동일하게 `~A` 표기를 그대로 유지.
+- **`Review` Episode 이름 변경(`Def`) 및 최상단(`#episode1`) 배치**:
+  - 기존 최하단에 생성되던 `Review` Episode의 이름을 **`Def`**로 변경하고, Auto-TA Episode 최상단(`#episode1 Def`)으로 이동.
+- **모든 Plot의 조건/판정 신호 `<TYPE xsi:type="string">separate</TYPE>` 분리 출력**:
+  - `A`, `B`, `C`, `D`, `cond{N}`, `crit{N}` 등 `Calculate`로 저장된 조건/판정 신호를 모든 `<ANALYSISITEM xsi:type="plotItem">`에서 `<TYPE xsi:type="string">common</TYPE>`이 아닌 `<TYPE xsi:type="string">separate</TYPE>` `<SUB-PLOT>`으로 분리 배치(일반 측정 신호는 기존대로 `common` 유지).
+- **`#Cond/Crit{N}` Plot을 Trigger 하위 `#Crit{N}` Calculation 하위로 중첩 배치**:
+  - `Plot_CondCrit{N}`을 Episode 직속이 아닌 `TriggerBlock[#Cond{N}]` → `#Crit{N}` `Calculation`의 하위 `<ANALYSISITEM xsi:type="plotItem">`으로 배치하도록 `extractWaitUntilAutoTaBlocks`, `parseTaAnalysisEpisodes`, `collectTaPlotEntities`, `appendTaControlFlowItemXml` 및 `generateTaXmlContent`를 통합 개선.
+
+## v0.0.13 (2026-11-26) [`Def` Episode 내 `Def_condition` · `Def_cond` · `Def_crit` Block 구성 및 모든 정의 Calculation 통합]
+- **`Def` Episode(`#episode1 Def`) 하위 3종 `analysisBlock` 생성 및 모든 정의 Calculation 통합**:
+  - `Def` 시나리오 내부에 **`Def_condition`**, **`Def_cond`**, **`Def_crit`** `<ANALYSISITEM format-rev="1" xsi:type="analysisBlock">` 블록을 순서대로 생성하고, Trigger 하위 `#Crit{N}` 판정 Calculation을 제외한 모든 계산 정의를 `Def`로 일괄 집약:
+    - **`Def_condition`**: 모든 `Condition check {A} : {SIGNAL} {OP} {VALUE}` 계산을 `A` 변수(`<SAVE-IN>`)로 저장.
+    - **`Def_cond`**: 모든 `#cond{N} Trigger Condition` 계산을 `cond{N}` 변수(`<SAVE-IN>`)로 저장.
+    - **`Def_crit`**: 모든 `#crit{N} Evaluation Condition` 계산을 `crit{N}` 변수(`<SAVE-IN>`)로 저장.
+  - `Plot_Review`는 3개 정의 블록 직후에 배치하여 `A/B/cond{N}/crit{N}` 계산 후 플롯되도록 구성.
+- **`#Cond/Crit{N}` Episode 슬림화 및 `analysisBlock` 파서·XML·미리보기 지원**:
+  - 각 `#Cond/Crit{N}` Episode에는 `TriggerBlock[#Cond{N}]` → `#Crit{N}` `Calculation` → `Plot_CondCrit{N}`만 유지하도록 정리.
+  - `parseTaAnalysisEpisodes`, `collectPairedTaSignals`, `appendTaControlFlowItemXml`, `generateTaXmlContent`(재귀 `<VIRTUAL-SIGNALS>` 수집 포함) 및 TA 트리 미리보기에 `Block <Name>` (`ANALYSIS_BLOCK` / `xsi:type="analysisBlock"`)을 정식 지원.
+
+## v0.0.14 (2026-11-26) [모든 Plot `LEGEND-LOCATION` `0` 및 `SUB-CONFIG-PARENT-CONTEXT` `CONDITION` `NONE` 적용]
+- **모든 Plot `<LEGEND-LOCATION>` 값 `0` 통일**: `appendTaPlotItemXml()`에서 생성하는 모든 `<ANALYSISITEM xsi:type="plotItem">`의 `<LEGEND-LOCATION xsi:type="integer">` 값을 기존 `11`에서 **`0`**으로 변경.
+- **모든 Plot `<SUB-CONFIG-PARENT-CONTEXT>` `<CONDITION>` `NONE` 적용**: `<SUB-CONFIG-PARENT-CONTEXT>` 하위의 `<CONDITION xsi:type="string">` 값을 기존 `NEVER`에서 **`NONE`**으로 변경.
+
+## v0.0.15 (2026-11-26) [`#condN` 구간 격리 TA 매핑 변수명 끝 `"_"` 추가 (Identifier 충돌 수정)]
+- **TA `<VIRTUAL-SIGNAL>` TC Variables 매핑명 끝 `"_"` 추가**: Package `<VARIABLES>`와 동일한 이름으로 TA에 매핑될 때 발생하는 ECU-TEST identifier 충돌 오류를 방지하기 위해, `TC Variables`에서 매핑되는 `<VIRTUAL-SIGNAL>`의 `<KEY>`는 원본 변수명(`t_trace_0`, `t_cond{N}_start`, `t_cond{N}_end`)을 유지하고 TA 내 `<NAME>`은 끝에 `_`를 붙인 **`t_trace_0_`**, **`t_cond{N}_start_`**, **`t_cond{N}_end_`**로 출력하도록 수정.
+- **구간 격리 TA 수식 연동**: `Condition check` 모드 및 `Wait until` 모드의 `#cond{N}` 시간 구간 격리 수식(`Def_cond` 및 `TriggerBlock`)에서도 `t_cond{N}_start_` / `t_cond{N}_end_`로 일관되게 참조하도록 반영.
+
+## v0.0.16 (2026-11-26) [TA `analysisBlock` `format-rev` 속성 제거 (ECU-TEST XML 스키마 오류 수정)]
+- **`<ANALYSISITEM xsi:type="analysisBlock">` 스키마 수정**: ECU-TEST TA Block 양식에 맞춰 `appendTaControlFlowItemXml()`의 `ANALYSIS_BLOCK` 출력에서 불필요한 `format-rev="1"` 속성을 제거하고 `<ANALYSISITEM uuid="..." xsi:type="analysisBlock">` 형식으로 생성하도록 수정.
+
+## v0.0.17 (2026-11-26) [Test Step Override 사용 시 `Wait 100 ms` 자동 추가]
+- **Override `WRITE` 스텝 하단에 `TsWait(100 ms)` 자동 삽입**: `.pkg` 생성 시 `resolveA2lWriteOverride()`로 Override Write(`OL*` 및 `Swt`)가 적용되는 `TsBlock` 마지막에 `buildTsWaitXmlStep(..., "100", "ms")`를 자동으로 추가하도록 개선(Python 미리보기 및 PKG 구조 트리 미리보기에도 `+ TsWait(100 ms)` 표시 연동).
+
+## v0.0.18 (2026-11-26) [`#condN` 구간 격리 방법 A 전환 (`cond_section` 단일 정수 변수 · `Time()` 의존성 완전 제거)]
+- **`cond_section` 단일 Tracing 정수 변수 도입 (`t_trace_0`/`t_condN_start`/`t_condN_end` 및 `Time()` 제거)**:
+  - ECU-TEST 구버전(`2021.3` 등)의 `Time()` 미지원 오류 및 벽시계(`time.monotonic()`)–트레이스 시간축 오차를 근본적으로 해소하기 위해, `#condN` 구간 격리 시 `tracing="true"` 정수형 패키지 변수 `cond_section`(초기값 `0`) 1개만 사용하도록 전면 전환.
+  - Precondition(`Start Trace`) 시 `cond_section = 0`, 각 `#cond{N}` 진입 시 `TsCalculation`으로 `cond_section = N`(정수 `valueBaseExpression`)을 기록하고 `#crit{N}`까지 유지한 뒤 다음 `#cond{M}` 진입 시 `M`으로 전환, Test Flow 종료 시 `0`으로 복귀.
+- **TA 매핑·수식·Plot 연동**:
+  - `TC Variables` 레코딩 그룹의 `cond_section`을 TA `<VIRTUAL-SIGNAL>` **`cond_section_`**으로 매핑(identifier 충돌 방지).
+  - `Def_cond` 및 `TriggerBlock[#Cond{N}]` 수식을 `(cond_section_ == N) and (...)`, Stop Trigger를 `(cond_section_ != N) or (...)`로 생성하며, `Plot_Review`의 `separate` 서브플롯에도 `cond_section_`을 함께 표시.
+
+## v0.0.19 (2026-11-27) [`7. Test Design` 페이지 신설 (MC/DC 자동 선별 · Active/Deactive 전환 시퀀스 · Excel & TC 에디터 Export)]
+- **`7. Test Design` 페이지(`#view-testdesign`) 추가**:
+  - 논리식 파서(`and`/`or`/`not`/`xor`, 괄호 지원, 최대 10개 변수)로 전체 진리표(`Truth Table`)를 생성하고, 각 조건 변수의 독립쌍(MC/DC Independence Pair)을 최소 케이스 집합으로 자동 선별(예: `A and B and C` → `TTT/TTF/TFT/FTT`, `A or B or C` → `FFF/FFT/FTF/TFF`, `A and (B or C) or D` → 최소 5케이스).
+  - **Active ↔ Deactive 상태 전환 시퀀서(`Transition`)**: 선별된 케이스를 `Active → Deactive → Active ...` 교차 순서로 자동 배열(예: `2.FFT → 1.FFF → 3.FTF → 1.FFF → 4.TFF`)하여 모든 상태 전환을 TC에서 검증할 수 있도록 구성하며, 진리표 체크박스로 수동 케이스 조정도 지원.
+  - **조건(`Conditions`) & 검증(`Criteria`) 매핑 + 신호 사전 자동완성**: 각 변수(`A`, `B`, `C`, `D`...)의 `Signal`/`Op`/`Value(T)`와 `Criteria`의 `Active`/`Deactive` 기대값을 입력받아 실시간으로 `#condN` / `#critN` 스크립트를 미리보기.
+  - **Excel Export(`.xlsx`) & `1. TC 에디터` Export**: 요약·조건/판정 정의·전체 진리표(선별 여부 및 MC/DC 역할)·전환 시퀀스를 `.xlsx`로 다운로드하고, `TC Export` 클릭 시 각 `#condN`에 `Condition check A` / `Condition check ~A` 문법, 각 `#critN`에 `Check if` 문법을 채운 새 Test Case를 `1. TC 에디터`로 즉시 내보내기 지원.
+
+## v0.0.20 (2026-11-27) [`#condN` 구간 격리: 일반 스칼라 변수(`tracing="false"`) + `Time(refSig)` 적용]
+- **`TC Variables` 레코딩 그룹 제거 (15초 길이 불일치 및 Sync 오류 해소)**:
+  - `t_trace_0`, `t_cond{N}_start`, `t_cond{N}_end`에서 `tracing="true"` 및 TA `<VIRTUAL-SIGNAL>` `TC Variables` 매핑을 제거하고, 일반 스칼라 패키지 변수로 유지하여 별도 `TC Variables` 트레이스가 생성되지 않도록 수정.
+  - Precondition(`Start Trace`) 직후 `t_trace_0`를 기록하고, 각 `#cond{N}` 진입 시 `t_cond{N}_start`, 다음 `#cond{M}` 진입 직전(및 Test Flow 종료 시) `t_cond{N}_end`를 기록해 `#cond{N}`~`#crit{N}` 전체 구간을 포함하도록 개선.
+- **TA 수식 `Time(refSig)` 적용**:
+  - `Def_cond` 및 `TriggerBlock[#Cond{N}]` 수식을 `(Time(A) >= t_cond{N}_start and Time(A) <= t_cond{N}_end) and (...)` 및 Stop Trigger `(Time(A) < t_cond{N}_start or Time(A) > t_cond{N}_end) or (...)` 형태로 생성해 인자 없는 `Time()` 오류 없이 측정 신호의 실제 시간축과 정확히 동기화되도록 수정.
+
+## v0.0.21 (2026-11-27) [에디터 내부 찾기(`Ctrl+F`) 및 바꾸기(`Ctrl+H`) 위젯 추가]
+- **에디터 전용 `Ctrl+F` / `Ctrl+H` 플로팅 바(`#editorFindReplaceBar`) 신설**:
+  - `1. TC 에디터` (`#tcScriptInput`, `#tcCritInput`, Pre/Post) 및 `5. TA Editor` (`#taAnalysisScriptInput`, `#taSignalScriptInput`)에서 `Ctrl+F`(찾기) / `Ctrl+H`(찾기 및 바꾸기) 단축키를 한글 IME 상태에서도 인식(`e.code === "KeyF"` / `"KeyH"`)하도록 지원.
+  - 선택된 텍스트 자동 채우기, 일치 건수 표시(`cur/total`), 이전/다음 이동(`Shift+Enter`/`Enter` 및 스크롤 자동 추적), 대소문자 구분(`Aa`), 정규식(`.*`), 단건 교체(`Replace`), 일괄 교체(`All`), `Esc` 닫기 및 교체 시 `input` 이벤트 동기화(실시간 검증·Undo·`localStorage` 저장 연동) 지원.
+  - `F1` 단축키 안내 모달에도 `Ctrl+F / Ctrl+H` 항목을 추가.
+
+## v0.0.22 (2026-11-27) [에디터 자동완성: 마우스 클릭·방향키 탐색 시 미표시 (타이핑·`Ctrl+Space` 전용)]
+- **자동완성 트리거 정제 (`#tcScriptInput`, `#tcCritInput`, TA Editor)**:
+  - 에디터 본문 마우스 클릭(`click`) 및 커서 이동 키(`ArrowLeft`, `ArrowRight`, `Home`, `End`) 입력 시 자동완성 팝업이 자동으로 열리지 않도록 차단하고, 열려 있던 팝업은 즉시 닫히도록 변경.
+  - 실제 텍스트 입력(`input`) 중이거나 `Ctrl+Space`를 눌렀을 때만 자동완성이 표시되어, 키보드 위/아래 방향키로 스크립트를 탐색할 때 자동완성에 가로막히지 않도록 개선.
+
+## v0.0.23 (2026-11-27) [`Guide: 설정` `tsRead` 문법별(`Check if` 200ms / `Wait until` 1분) 기본 Time Option 분리 설정]
+- **`Check if` / `Wait until` 기본 Timeout 및 Time Option 분리**:
+  - `tsRead: Check if` 기본 Timeout을 `100 ms` → **`200 ms`**(`state.pkgReadDefaultWaitMs = 200`)로 변경.
+  - `tsRead: Wait until` 전용 기본 설정(`state.pkgWaitUntilTimeOption = "finallyTrueOption"`, `state.pkgWaitUntilDefaultWaitMs = 60000` [1분], `pkgWaitUntilUseTolerance`, `pkgWaitUntilDefaultTolerance`)을 신설.
+- **`3. Guide → 설정` UI 확장 및 `.pkg` XML 연동**:
+  - `guidePane_EDITOR_SETTINGS`에 `tsRead: Check if`와 `tsRead: Wait until` 각각의 `Time Option`(5종 모두 지원), `Timeout (ms)`, `Tolerance (±)` 설정 UI를 배치하고 `localStorage`·Workspace JSON 저장/복원 및 `buildTsReadXmlStep()` / `buildDynamicMapCurveLookupXml()`에 즉시 연동.
+---
+
+## v0.0.24 (2026-11-27)
+### 사용자 요구사항
+- `Incorporate trace step result` (`TsTraceStepResult`) 사용 시 **`Wait 100 ms` (`TsWait`)를 자동으로 추가**
+
+### 반영 내역
+1. **`.pkg` XML 자동 연계 (`#crit` → `Incorporate trace step result`)**:
+   - `useIncorporateTa` 분기에서 생성되는 `TsBlock` 내부의 `TsTraceStepResult` 직후에 `buildTsWaitXmlStep(..., "100", "ms", baseIndent + "  ")`를 자동 삽입.
+2. **`.pkg` XML 수동 문법 (`Incorporate trace step result "{TEXT}"`, `TRACE_STEP_RESULT`)**:
+   - `TsTraceStepResult` 스텝 직후 동일 들여쓰기(`baseIndent`)에 `buildTsWaitXmlStep(..., "100", "ms", baseIndent)`를 자동 삽입.
+3. **미리보기 동기화**:
+   - Python API 미리보기(`CreateTsTraceStepResult`) 및 `.pkg` 트리 미리보기(`TsTraceStepResult(...)`)에 `+ TsWait(100 ms)` 표시 반영.
+4. **버전 업데이트**:
+   - 상단 배지 `Serverless v0.0.24` 갱신 및 `ecu_test_integrity_studio_v0.0.24_bundle.zip` 패키징.
+---
+
+## v0.0.25 (2026-11-27)
+### 사용자 요구사항
+- **Package 생성 모달(`#pkgIncludeTaConfirmModal`)에 저장 위치 지정 기능 추가**
+
+### 반영 내역
+1. **모달 내 `저장 위치` 컴팩트 컨트롤 추가**:
+   - `저장 위치` 표시 영역(`기본 다운로드` / `📁 <폴더명>`), `폴더 선택`, `초기화` 버튼 추가 (`compact-engineering-ui` 기준 준수, 안내 문구는 `title` 툴팁으로 배치).
+   - 모달 내부 컨테이너에 `max-h-[92vh] overflow-y-auto` 적용으로 작은 화면에서도 안정적 스크롤 유지.
+2. **로컬 폴더 직접 저장 및 권한/영속화 (`File System Access API` + `IndexedDB`)**:
+   - `window.showDirectoryPicker({ mode: "readwrite" })`로 로컬 폴더를 지정하면 단일 `.pkg`, 다중 TC 일괄 내보내기, 통합 `.pkg`, 디버그 다종 내보내기, Guide 예제 내보내기 모두 지정 폴더에 직접 저장 (`savePkgFileOutput` / `savePkgFilesBatch`).
+   - 선택한 폴더 핸들은 `IndexedDB`에 저장되어 페이지 새로고침 후에도 유지되며, 생성 버튼 클릭 시 `queryPermission` / `requestPermission` 확인 후 권한 거부 또는 미지원 브라우저에서는 브라우저 기본 다운로드(`downloadBlob`)로 안전 폴백.
+3. **버전 업데이트**:
+   - 상단 배지 `Serverless v0.0.25` 갱신 및 `ecu_test_integrity_studio_v0.0.25_bundle.zip` 패키징.
+---
+
+## v0.0.26 (2026-12-30)
+### 사용자 요구사항
+- **A2L 사전 파서에서 `VAL_BLK` 타입 변수를 1D/2D 차원 확인 후 `AXIS_DESCR` 유무로 `Map` / `Matrix` / `Curve` / `Vector` 4종으로 정확히 구분**
+
+### 반영 내역
+1. **`parseA2lContent` 2단계 판별 로직 도입**:
+   - **1단계 (차원 판별)**: `MATRIX_DIM` (`(dimX > 1 && dimY > 1) || dimZ > 1` → 2D, `dimX > 1 || dimY > 1` → 1D) → `ARRAY_SIZE` / `NUMBER` (`> 1` → 1D) → `AXIS_DESCR` 개수 → 설명 괄호(`[N]`) 순으로 1D/2D 차원 선판별.
+   - **2단계 (`AXIS_DESCR` 판별)**: `CHARACTERISTIC`의 `VAL_BLK` 타입에 대해:
+     - **2D + `AXIS_DESCR` 있음** → `MAP` (`xaCalibMapVariable`)
+     - **2D + `AXIS_DESCR` 없음** → `MATRIX` (`xaCalibMatrixVariable`)
+     - **1D + `AXIS_DESCR` 있음** → `CURVE` (`xaCalibCurveVariable`)
+     - **1D + `AXIS_DESCR` 없음** → `VECTOR` (`xaCalibVectorVariable`)
+   - 원본 타입(`a2lRawType`) 및 축 개수(`axisDescrCount`) 메타데이터 보존.
+2. **ECU-TEST 매핑 타입 & `.pkg` XML (`TsWrite` / `TsRead`) 확장**:
+   - `xaCalibVectorVariable` (`expressionVector`, `DATA-TYPE: VECTOR`) 및 `xaCalibMatrixVariable` (`expressionMatrix`, `DATA-TYPE: MATRIX`) 지원 추가.
+   - `isA2lCurveMappingType`, `isA2lMapMappingType`, `resolveEffectiveA2lMappingType`, 동적 조회(`GetValue`/`Interpolate`) 일관 반영.
+3. **신호 사전 UI 및 자동완성 배지 개선**:
+   - 매핑 타입 드롭다운에 `A2L Calib Vector (1D)` / `A2L Calib Matrix (2D)` 추가.
+   - 신호 사전 배지(`MAP` / `MATRIX` / `CURVE` / `VECTOR`)와 자동완성 배지(`MAP` / `MAT` / `CUR` / `VEC`) 4종 분리 표시.
+4. **버전 업데이트**:
+   - 상단 배지 `Serverless v0.0.26` 갱신 및 `ecu_test_integrity_studio_v0.0.26_bundle.zip` 패키징.
+---
+
+## v0.0.27 (2026-12-30)
+### 사용자 요구사항
+- **선언형 사후분석 포맷(`#def cond` → `#Test Flow` → `#condN (논리식)` / `#critN`) 지원 및 Auto-TA + Plot 자동 등록**
+- 특수 수식 변환: `N sample previous value of $sig$` → `Value(sig, -(N * 0.01))` (기본 타임스텝 10ms, 예: 5 sample → `Value(signal_A, -0.05)`), `$sig$ == (a or b or ...)` 다중 OR 전개, `$signal$` 표기 인식
+
+### 반영 내역
+1. **자동 포맷 감지 및 기존 포맷 공존 (`detectPostProcDefScript`)**:
+   - `#def cond` / `#Test Flow` / `#condN (...)` 감지 시 기존 교차(`#cond1`→`#crit1`) 방식과 분리하여 선언형 사후분석 포맷으로 자동 파싱 (`splitScriptIntoFlowAndCrit`, `combineInterleavedFlowAndCrit`, `parseLine`).
+   - `#Test Flow` 내 `$signal$` 표기도 기존 문법(`Set`, `Wait until` 등)과 자연스럽게 매칭되도록 정규화.
+2. **수식 변환기 (`transformPostProcExprToTa`)**:
+   - `5 sample previous value of $signal_A$` → `Value(signal_A, -0.05)` (10ms 기준 자동 환산).
+   - `$signal_D$ == (0 or 1)` / `$actual_gear$ == (1 or 2 or ...)` → `((signal_D == 0) or (signal_D == 1))` 전개 (`!=`는 `and`로 전개).
+   - 미닫힘/잉여 괄호 자동 보정(`balanceExprParens`).
+   - `xaCalib*` Calibration 파라미터는 스칼라 패키지 변수(`cal_<name>`)로 치환하고 `.pkg` 끝에서 `TsRead`로 자동 읽어 TA에 연계.
+3. **Auto-TA & Plot 자동 생성 (`buildPostProcAutoTaSpec`)**:
+   - `#episode1 Def`: `Def_condition`(A~H), `Def_cond`(cond1~N), `Def_crit`(crit1~N) + `Plot[Plot_Review]`(A~H, cond1~N, crit1~N).
+   - `#episode2..N+1 #Cond/CritN`: `TriggerBlock[#CondN]`(`condN`, `stop=not(condN)`, 시간구간 격리 기본 OFF) → `Calculation` (`#CritN`) → `Plot[Plot_CondCritN]`(관련 원시 신호 + 참조 A~H + condN + critN).
+4. **`.pkg` 연계**:
+   - `#def` 및 `#condN (수식)`은 실행 스텝을 생성하지 않고 `<MAPPING>`/`<TRACE-RECORDING>`/`<TRACE-ANALYSIS>`에 등록.
+   - `#critN`의 `Check <expr>`은 `TsTraceStepResult` + `TsWait(100 ms)`로 자동 반영(`##pos case ...` 라벨 포함).
+5. **버전 업데이트**:
+   - 상단 배지 `Serverless v0.0.27` 갱신 및 `ecu_test_integrity_studio_v0.0.27_bundle.zip` 패키징.
