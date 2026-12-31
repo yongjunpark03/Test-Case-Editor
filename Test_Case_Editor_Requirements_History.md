@@ -2217,3 +2217,12 @@ v1.0.15 (2026-11-21)
   - **조회 & 파싱**: Task ID 입력 후 `조회` 클릭 시 로컬 Python 브릿지(`/im/query`)로 `im viewissue --batch <ID>`를 직접 실행해 25개 필드(다중 줄 `Description` 포함)를 자동 파싱합니다. 브릿지 미연결 시 `im viewissue "<ID>"` 명령어를 자동 복사하고 `출력 붙여넣기` 창을 열어 오프라인에서도 즉시 붙여넣어 점검할 수 있습니다.
   - **필수 항목 점검 & 누락 입력/반영**: 각 필드별 `필수` 체크박스(로컬 저장)로 필수 검증 기준을 자유롭게 지정할 수 있으며, `전체 / 누락만 / 필수만 / 수정됨` 필터와 검색, 인라인 값 입력, 개별 복원을 지원합니다.
   - **RV&S 반영 (`im editissue`)**: 누락·수정된 필드를 모아 `im editissue --batch --field="..." <ID>` CLI를 자동 생성하며, `CLI 복사` 또는 `RV&S 반영`(로컬 브릿지 `/im/export` 호출 후 재조회 검증)을 제공합니다.
+
+## v0.0.32 (2026-12-31)
+- **8. Task Supervisor `조회` 동작 불가 버그 수정**:
+  - `fetchTaskSupervisorFromBridge()`가 다른 스코프에 정의된 `queryBridgeCliArgs`를 참조해 발생하던 `ReferenceError`를 제거하고, 독립적인 자체 `fetch` 파이프라인으로 교체했습니다.
+  - 기존 PTC Import에서 검증된 `GET /im/import?id=<ID>&qtype=SINGLE_ISSUE`를 1순위로 호출하고, 응답이 비어 있을 때 `POST /im/query` (`im viewissue --batch <ID>`)로 폴백하도록 수정했습니다.
+  - `--showRichContent` 응답에 포함된 `<!-- MKS HTML -->` 태그를 자동 정리해 `Description`을 읽기 좋은 텍스트로 표시합니다.
+- **8. Task Supervisor UI 전면 개편 (3열 한눈에 보기 Bento Cockpit + 통일된 고대비 테마)**:
+  - 전역 테이블 줄무늬(`#content table tbody tr:nth-child(even)`)와 흰색 입력칸(`#content input[type="text"]`) 간섭으로 발생하던 흑/백 번갈아가는 배경·흰 배경 위 흰 글씨·빈 입력칸 불일치를 완전히 제거했습니다(`#content #view-tasksupervisor` 고특이성 스코프 적용, 테이블 제거).
+  - 25개 필드를 세로 나열 대신 **상단 ID/Type 스트립 + 3열 Bento 그리드(① 일정 & 담당자 8개 / ② 추적성 & 릴리스 8개 / ③ 기본 정보 5개 + Description)**로 배치해 한 화면에서 스크롤 없이 누락 항목을 즉시 파악하고 채워 넣을 수 있도록 개선했습니다.

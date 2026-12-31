@@ -4879,48 +4879,217 @@
       border-color: #cbd5e1;
     }
 
-    /* v0.0.31: 8. Task Supervisor (Windchill RV&S 13 — Compact Engineering UI, Scoped to #view-tasksupervisor) */
-    #view-tasksupervisor .ts-card {
-      background: #0f172a;
-      border: 1px solid #334155;
+    /* v0.0.32: 8. Task Supervisor (Windchill RV&S 13 — Unified 3-Col Bento Cockpit, High Specificity) */
+    #content #view-tasksupervisor {
+      color: #f1f5f9;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor,
+    body.theme-halcyonic #content #view-tasksupervisor {
+      color: #0f172a;
+    }
+    #content #view-tasksupervisor .ts-card {
+      background: #0f172a !important;
+      border: 1px solid #334155 !important;
       border-radius: 6px;
       padding: 8px 10px;
-      color: #f8fafc;
+      color: #f1f5f9 !important;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-card,
-    body.theme-halcyonic #view-tasksupervisor .ts-card {
-      background: #ffffff;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-card,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    #content #view-tasksupervisor .ts-panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.02em;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-panel-title,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-panel-title {
+      color: #0369a1;
+      border-bottom-color: #e2e8f0;
+    }
+    #content #view-tasksupervisor .ts-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 1180px) {
+      #content #view-tasksupervisor .ts-bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 780px) {
+      #content #view-tasksupervisor .ts-bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    #content #view-tasksupervisor .ts-field-row {
+      display: grid;
+      grid-template-columns: 16px 132px minmax(0, 1fr) 22px;
+      gap: 6px;
+      align-items: center;
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: #162033;
+      border: 1px solid #243247;
+      margin-bottom: 4px;
+    }
+    #content #view-tasksupervisor .ts-field-row:last-child {
+      margin-bottom: 0;
+    }
+    #content #view-tasksupervisor .ts-desc-box {
+      background: #162033;
+      border: 1px solid #243247;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-field-row,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-field-row,
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-desc-box,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-desc-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    #content #view-tasksupervisor .ts-desc-box.ts-row-missing {
+      background: rgba(185, 28, 28, 0.16) !important;
+      border-color: #ef4444 !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-desc-box.ts-row-missing,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-desc-box.ts-row-missing {
+      background: #fef2f2 !important;
+      border-color: #dc2626 !important;
+    }
+    #content #view-tasksupervisor .ts-desc-box.ts-row-modified {
+      background: rgba(180, 83, 9, 0.18) !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-desc-box.ts-row-modified,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-desc-box.ts-row-modified {
+      background: #fffbeb !important;
+      border-color: #d97706 !important;
+    }
+    #content #view-tasksupervisor .ts-field-row.ts-row-missing {
+      background: rgba(185, 28, 28, 0.16) !important;
+      border-color: #ef4444 !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-field-row.ts-row-missing,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-field-row.ts-row-missing {
+      background: #fef2f2 !important;
+      border-color: #dc2626 !important;
+    }
+    #content #view-tasksupervisor .ts-field-row.ts-row-modified {
+      background: rgba(180, 83, 9, 0.18) !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-field-row.ts-row-modified,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-field-row.ts-row-modified {
+      background: #fffbeb !important;
+      border-color: #d97706 !important;
+    }
+    #content #view-tasksupervisor .ts-field-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-field-label,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-field-label {
+      color: #1e293b;
+    }
+    #content #view-tasksupervisor .ts-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    #content #view-tasksupervisor .ts-dot-ok { background: #10b981; }
+    #content #view-tasksupervisor .ts-dot-miss { background: #ef4444; }
+    #content #view-tasksupervisor .ts-dot-mod { background: #f59e0b; }
+    #content #view-tasksupervisor .ts-dot-opt { background: #64748b; }
+    #content #view-tasksupervisor .ts-input,
+    #content #view-tasksupervisor input[type="text"].ts-input,
+    #content #view-tasksupervisor textarea.ts-textarea {
+      background: #0b1220 !important;
+      color: #f8fafc !important;
+      border: 1px solid #334155 !important;
+      border-radius: 4px;
+      padding: 2px 7px !important;
+      font-size: 11px !important;
+      line-height: 1.35;
+      box-shadow: none !important;
+    }
+    #content #view-tasksupervisor .ts-input,
+    #content #view-tasksupervisor input[type="text"].ts-input {
+      height: 26px !important;
+    }
+    #content #view-tasksupervisor .ts-input::placeholder,
+    #content #view-tasksupervisor textarea.ts-textarea::placeholder {
+      color: #64748b !important;
+      opacity: 1;
+    }
+    #content #view-tasksupervisor .ts-input:focus,
+    #content #view-tasksupervisor textarea.ts-textarea:focus {
+      outline: none !important;
+      border-color: #38bdf8 !important;
+      background: #0f172a !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-input,
+    html[data-theme="halcyonic"] #content #view-tasksupervisor input[type="text"].ts-input,
+    html[data-theme="halcyonic"] #content #view-tasksupervisor textarea.ts-textarea,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-input,
+    body.theme-halcyonic #content #view-tasksupervisor input[type="text"].ts-input,
+    body.theme-halcyonic #content #view-tasksupervisor textarea.ts-textarea {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-input:focus,
+    html[data-theme="halcyonic"] #content #view-tasksupervisor textarea.ts-textarea:focus,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-input:focus,
+    body.theme-halcyonic #content #view-tasksupervisor textarea.ts-textarea:focus {
+      border-color: #0284c7 !important;
+      background: #ffffff !important;
+    }
+    #content #view-tasksupervisor .ts-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #162033;
+      border: 1px solid #334155;
+      font-size: 11px;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    #content #view-tasksupervisor .ts-meta-chip strong {
+      color: #38bdf8;
+    }
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-meta-chip,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-meta-chip {
+      background: #f1f5f9;
       border-color: #cbd5e1;
       color: #0f172a;
     }
-    #view-tasksupervisor .ts-input,
-    #view-tasksupervisor .ts-textarea {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 4px;
-      padding: 3px 7px;
-      font-size: 11px;
-      line-height: 1.35;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-meta-chip strong,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-meta-chip strong {
+      color: #0369a1;
     }
-    #view-tasksupervisor .ts-input {
-      height: 28px;
-    }
-    #view-tasksupervisor .ts-input:focus,
-    #view-tasksupervisor .ts-textarea:focus {
-      outline: none;
-      border-color: #38bdf8;
-    }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-input,
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-textarea,
-    body.theme-halcyonic #view-tasksupervisor .ts-input,
-    body.theme-halcyonic #view-tasksupervisor .ts-textarea {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #94a3b8;
-    }
-    #view-tasksupervisor .ts-btn {
-      height: 28px;
+    #content #view-tasksupervisor .ts-btn {
+      height: 26px;
       padding: 0 9px;
       border-radius: 4px;
       font-size: 11px;
@@ -4931,117 +5100,75 @@
       gap: 4px;
       cursor: pointer;
       white-space: nowrap;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #f8fafc;
+      border: 1px solid #475569 !important;
+      background: #1e293b !important;
+      color: #f8fafc !important;
     }
-    #view-tasksupervisor .ts-btn:hover {
-      background: #334155;
+    #content #view-tasksupervisor .ts-btn:hover {
+      background: #334155 !important;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-btn,
-    body.theme-halcyonic #view-tasksupervisor .ts-btn {
-      background: #f1f5f9;
-      color: #0f172a;
-      border-color: #94a3b8;
+    #content #view-tasksupervisor .ts-btn-icon {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      font-size: 11px;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-btn:hover,
-    body.theme-halcyonic #view-tasksupervisor .ts-btn:hover {
-      background: #e2e8f0;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-btn,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-btn {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
     }
-    #view-tasksupervisor .ts-btn-primary {
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-btn:hover,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-btn:hover {
+      background: #e2e8f0 !important;
+    }
+    #content #view-tasksupervisor .ts-btn-primary {
       background: #0284c7 !important;
       border-color: #0369a1 !important;
       color: #ffffff !important;
     }
-    #view-tasksupervisor .ts-btn-primary:hover {
+    #content #view-tasksupervisor .ts-btn-primary:hover {
       background: #0369a1 !important;
     }
-    #view-tasksupervisor .ts-btn-emerald {
+    #content #view-tasksupervisor .ts-btn-emerald {
       background: #059669 !important;
       border-color: #047857 !important;
       color: #ffffff !important;
     }
-    #view-tasksupervisor .ts-btn-emerald:hover {
+    #content #view-tasksupervisor .ts-btn-emerald:hover {
       background: #047857 !important;
     }
-    #view-tasksupervisor .ts-pill {
+    #content #view-tasksupervisor .ts-pill {
       height: 24px;
       padding: 0 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid #475569;
-      background: #1e293b;
-      color: #cbd5e1;
+      border: 1px solid #475569 !important;
+      background: #1e293b !important;
+      color: #cbd5e1 !important;
       white-space: nowrap;
     }
-    #view-tasksupervisor .ts-pill.active {
-      background: #0284c7;
-      border-color: #38bdf8;
-      color: #ffffff;
+    #content #view-tasksupervisor .ts-pill.active {
+      background: #0284c7 !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-pill,
-    body.theme-halcyonic #view-tasksupervisor .ts-pill {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-      color: #334155;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-pill,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-pill {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-pill.active,
-    body.theme-halcyonic #view-tasksupervisor .ts-pill.active {
-      background: #0284c7;
-      border-color: #0369a1;
-      color: #ffffff;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-pill.active,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-pill.active {
+      background: #0284c7 !important;
+      border-color: #0369a1 !important;
+      color: #ffffff !important;
     }
-    #view-tasksupervisor .ts-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-    }
-    #view-tasksupervisor .ts-table th {
-      padding: 5px 8px;
-      text-align: left;
-      font-weight: 700;
-      background: #1e293b;
-      color: #e2e8f0;
-      border-bottom: 1px solid #334155;
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-table th,
-    body.theme-halcyonic #view-tasksupervisor .ts-table th {
-      background: #e2e8f0;
-      color: #0f172a;
-      border-bottom-color: #cbd5e1;
-    }
-    #view-tasksupervisor .ts-table td {
-      padding: 4px 8px;
-      border-bottom: 1px solid #1e293b;
-      vertical-align: middle;
-      color: #f8fafc;
-    }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-table td,
-    body.theme-halcyonic #view-tasksupervisor .ts-table td {
-      border-bottom-color: #e2e8f0;
-      color: #0f172a;
-    }
-    #view-tasksupervisor .ts-row-missing {
-      background: rgba(220, 38, 38, 0.12);
-    }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-row-missing,
-    body.theme-halcyonic #view-tasksupervisor .ts-row-missing {
-      background: #fef2f2;
-    }
-    #view-tasksupervisor .ts-row-modified {
-      background: rgba(217, 119, 6, 0.14);
-    }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-row-modified,
-    body.theme-halcyonic #view-tasksupervisor .ts-row-modified {
-      background: #fffbeb;
-    }
-    #view-tasksupervisor .ts-badge {
+    #content #view-tasksupervisor .ts-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -5051,29 +5178,28 @@
       font-weight: 800;
       white-space: nowrap;
     }
-    #view-tasksupervisor .ts-badge-ok { background: #065f46; color: #ecfdf5; border: 1px solid #10b981; }
-    #view-tasksupervisor .ts-badge-miss { background: #991b1b; color: #fef2f2; border: 1px solid #ef4444; }
-    #view-tasksupervisor .ts-badge-mod { background: #92400e; color: #fffbeb; border: 1px solid #f59e0b; }
-    #view-tasksupervisor .ts-badge-opt { background: #334155; color: #e2e8f0; border: 1px solid #64748b; }
-    #view-tasksupervisor .ts-badge-ro { background: #1e3a8a; color: #eff6ff; border: 1px solid #3b82f6; }
-    #view-tasksupervisor .ts-pre {
-      background: #020617;
-      color: #e2e8f0;
-      border: 1px solid #334155;
+    #content #view-tasksupervisor .ts-badge-ok { background: #065f46; color: #ecfdf5; border: 1px solid #10b981; }
+    #content #view-tasksupervisor .ts-badge-miss { background: #991b1b; color: #fef2f2; border: 1px solid #ef4444; }
+    #content #view-tasksupervisor .ts-badge-mod { background: #92400e; color: #fffbeb; border: 1px solid #f59e0b; }
+    #content #view-tasksupervisor .ts-badge-ro { background: #1e3a8a; color: #eff6ff; border: 1px solid #3b82f6; }
+    #content #view-tasksupervisor .ts-pre {
+      background: #020617 !important;
+      color: #e2e8f0 !important;
+      border: 1px solid #334155 !important;
       border-radius: 4px;
       padding: 6px 8px;
       font-size: 11px;
       line-height: 1.4;
       overflow: auto;
-      max-height: 180px;
+      max-height: 160px;
       white-space: pre-wrap;
       word-break: break-all;
     }
-    html[data-theme="halcyonic"] #view-tasksupervisor .ts-pre,
-    body.theme-halcyonic #view-tasksupervisor .ts-pre {
-      background: #f8fafc;
-      color: #0f172a;
-      border-color: #cbd5e1;
+    html[data-theme="halcyonic"] #content #view-tasksupervisor .ts-pre,
+    body.theme-halcyonic #content #view-tasksupervisor .ts-pre {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
     }
 
     /* v0.0.21: Compact Floating Find & Replace Bar (Ctrl+F / Ctrl+H) */
@@ -5288,7 +5414,7 @@
             <button type="button" id="btnThemeDarkStudio" data-theme-mode="dark-studio" class="theme-switch-btn active-theme" title="테마1">테마1</button>
             <button type="button" id="btnThemeHalcyonic" data-theme-mode="halcyonic" class="theme-switch-btn" title="테마2">테마2</button>
           </div>
-          <span class="text-xs text-emerald-300 font-semibold mono" id="badgeAdminSyncState">Serverless v0.0.31</span>
+          <span class="text-xs text-emerald-300 font-semibold mono" id="badgeAdminSyncState">Serverless v0.0.32</span>
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         </div>
       </div>
@@ -8811,74 +8937,81 @@ From trigger for HoldTimeMs ms, check if AEB_ActiveFlag == 1</div>
       </div>
     </section>
 
-    <!-- v0.0.31: 8. Task Supervisor (Windchill RV&S 13) -->
+    <!-- v0.0.32: 8. Task Supervisor (Windchill RV&S 13 — At-a-Glance 3-Col Bento Cockpit) -->
     <section id="view-tasksupervisor" data-export-scope="studio" class="tab-view hidden space-y-2">
       <div class="ts-card flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-xs font-extrabold mono" title="Windchill RV&amp;S 13 Task 필수 항목 점검 및 입력">Task Supervisor</span>
           <span class="ts-badge ts-badge-ro mono" title="대상 서버 버전">RV&amp;S 13</span>
-          <input id="inpTsTaskId" type="text" class="ts-input mono w-36" placeholder="Task ID..." title="Windchill RV&amp;S Task ID 입력 후 Enter 또는 조회 클릭" autocomplete="off">
-          <button id="btnTsFetchTask" type="button" class="ts-btn ts-btn-primary" title="로컬 Python 브릿지로 im viewissue 실행 (미연결 시 명령어 복사 및 붙여넣기 창 열기)">조회</button>
-          <button id="btnTsTogglePaste" type="button" class="ts-btn" title="im viewissue 출력 텍스트 직접 붙여넣기">출력 붙여넣기</button>
-          <button id="btnTsToggleRaw" type="button" class="ts-btn" title="원본 im viewissue 출력 및 im editissue CLI 미리보기">CLI / 원본</button>
+          <input id="inpTsTaskId" type="text" class="ts-input mono w-32" placeholder="Task ID..." title="Task ID 입력 후 Enter 또는 조회 클릭" autocomplete="off">
+          <button id="btnTsFetchTask" type="button" class="ts-btn ts-btn-primary" title="로컬 Python 브릿지로 Task 정보 즉시 조회">조회</button>
+          <button id="btnTsTogglePaste" type="button" class="ts-btn" title="im viewissue 출력 텍스트 직접 붙여넣기">붙여넣기</button>
+          <button id="btnTsToggleRaw" type="button" class="ts-btn" title="im editissue CLI 및 원본 출력 보기">CLI / 원본</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <span id="badgeTsRequiredStat" class="ts-badge ts-badge-ok mono" title="필수 체크 항목 충족 현황">필수 0/0</span>
-          <span id="badgeTsMissingStat" class="ts-badge ts-badge-miss mono" title="필수 항목 중 누락 건수">누락 0</span>
-          <span id="badgeTsModifiedStat" class="ts-badge ts-badge-mod mono" title="현재 편집·입력된 필드 건수">수정 0</span>
-          <button id="btnTsCopyEditCli" type="button" class="ts-btn" title="수정된 필드의 im editissue CLI 명령어 복사">CLI 복사</button>
-          <button id="btnTsApplyRvs" type="button" class="ts-btn ts-btn-emerald" title="로컬 브릿지로 im editissue 실행하여 Windchill RV&amp;S 13에 즉시 반영">RV&amp;S 반영</button>
+          <button type="button" class="ts-pill active" data-ts-filter="all" title="전체 25개 필드 표시">전체 (25)</button>
+          <button type="button" class="ts-pill" data-ts-filter="missing" title="필수 항목 중 누락된 필드만 표시">누락 (0)</button>
+          <button type="button" class="ts-pill" data-ts-filter="modified" title="수정된 필드만 표시">수정 (0)</button>
+          <span id="badgeTsRequiredStat" class="ts-badge ts-badge-ok mono" title="필수 항목 충족 현황">필수 0/0</span>
+          <button id="btnTsResetEdits" type="button" class="ts-btn" title="모든 편집 초기화">초기화</button>
+          <button id="btnTsCopyEditCli" type="button" class="ts-btn" title="im editissue CLI 복사">CLI 복사</button>
+          <button id="btnTsApplyRvs" type="button" class="ts-btn ts-btn-emerald" title="Windchill RV&amp;S 13에 즉시 반영">RV&amp;S 반영</button>
         </div>
       </div>
 
       <div id="tsPasteDrawer" class="ts-card hidden space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-bold mono" title="터미널에서 im viewissue &quot;ID&quot; 실행 결과를 붙여넣고 파싱 적용 클릭">im viewissue 붙여넣기</span>
+          <span class="text-[11px] font-bold mono" title="im viewissue 실행 결과 붙여넣기">im viewissue 붙여넣기</span>
           <div class="flex items-center gap-1.5">
-            <button id="btnTsCopyViewCmd" type="button" class="ts-btn" title="im viewissue CLI 명령어 복사">조회 CLI 복사</button>
-            <button id="btnTsParsePaste" type="button" class="ts-btn ts-btn-primary" title="붙여넣은 텍스트에서 25개 필드 추출">파싱 적용</button>
+            <button id="btnTsCopyViewCmd" type="button" class="ts-btn" title="조회 CLI 복사">조회 CLI</button>
+            <button id="btnTsParsePaste" type="button" class="ts-btn ts-btn-primary" title="25개 필드 파싱 적용">파싱 적용</button>
             <button id="btnTsClosePaste" type="button" class="ts-btn" title="닫기">&times;</button>
           </div>
         </div>
-        <textarea id="txtTsRawPaste" rows="6" class="ts-textarea mono w-full" placeholder="im viewissue 출력 붙여넣기..."></textarea>
+        <textarea id="txtTsRawPaste" rows="5" class="ts-textarea mono w-full" placeholder="im viewissue 출력 붙여넣기..."></textarea>
       </div>
 
-      <div class="ts-card space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <div class="flex flex-wrap items-center gap-1">
-            <button type="button" class="ts-pill active" data-ts-filter="all" title="전체 25개 추적 필드 표시">전체 (25)</button>
-            <button type="button" class="ts-pill" data-ts-filter="missing" title="필수 항목 중 값이 비어 있는 필드만 표시">누락만</button>
-            <button type="button" class="ts-pill" data-ts-filter="required" title="필수로 지정된 필드만 표시">필수만</button>
-            <button type="button" class="ts-pill" data-ts-filter="modified" title="값을 입력하거나 수정한 필드만 표시">수정됨</button>
+      <!-- Compact Read-Only Identity Strip (ID, Live Item ID, Type) -->
+      <div class="ts-card flex flex-wrap items-center justify-between gap-2 py-1.5">
+        <div id="tsIdentityChips" class="flex flex-wrap items-center gap-1.5"></div>
+        <input id="inpTsFieldSearch" type="text" class="ts-input mono w-44" placeholder="필드/값 검색..." title="25개 필드 중 키워드 필터" autocomplete="off">
+      </div>
+
+      <!-- At-a-Glance 3-Column Bento Grid (All 25 fields in 1 viewport) -->
+      <div class="ts-bento-grid">
+        <div class="ts-card flex flex-col">
+          <div class="ts-panel-title">
+            <span>일정 &amp; 담당자</span>
+            <span id="badgeTsGroupOwners" class="ts-badge ts-badge-ro mono">0/8</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <input id="inpTsFieldSearch" type="text" class="ts-input mono w-40" placeholder="필드 검색..." title="필드명 또는 값 필터링" autocomplete="off">
-            <button id="btnTsResetEdits" type="button" class="ts-btn" title="모든 편집 내용을 원본 조회 값으로 되돌리기">편집 초기화</button>
-          </div>
+          <div id="tsGroupOwners"></div>
         </div>
-        <div class="overflow-auto max-h-[62vh] border border-slate-700/60 rounded">
-          <table class="ts-table">
-            <thead>
-              <tr>
-                <th class="w-10 text-center" title="필수 검증 대상 여부">필수</th>
-                <th class="w-56">필드명</th>
-                <th class="w-20 text-center">상태</th>
-                <th>값 / 입력</th>
-                <th class="w-20 text-center">작업</th>
-              </tr>
-            </thead>
-            <tbody id="tsFieldsTableBody"></tbody>
-          </table>
+
+        <div class="ts-card flex flex-col">
+          <div class="ts-panel-title">
+            <span>추적성 &amp; 릴리스</span>
+            <span id="badgeTsGroupTrace" class="ts-badge ts-badge-ro mono">0/8</span>
+          </div>
+          <div id="tsGroupTrace"></div>
+        </div>
+
+        <div class="ts-card flex flex-col">
+          <div class="ts-panel-title">
+            <span>기본 정보 &amp; 설명</span>
+            <span id="badgeTsGroupMeta" class="ts-badge ts-badge-ro mono">0/6</span>
+          </div>
+          <div id="tsGroupMeta"></div>
+          <div id="tsGroupDesc" class="mt-1 flex-1 flex flex-col"></div>
         </div>
       </div>
 
       <div id="tsRawDrawer" class="ts-card hidden space-y-1.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-bold mono" title="생성된 im editissue 명령어">im editissue CLI</span>
+          <span class="text-[11px] font-bold mono">im editissue CLI</span>
           <button id="btnTsCloseRaw" type="button" class="ts-btn" title="닫기">&times;</button>
         </div>
         <pre id="preTsEditCli" class="ts-pre mono"></pre>
-        <div class="text-[11px] font-bold mono pt-1" title="최근 조회한 im viewissue 원본 출력">원본 출력</div>
+        <div class="text-[11px] font-bold mono pt-1">원본 출력</div>
         <pre id="preTsRawOutput" class="ts-pre mono"></pre>
       </div>
     </section>
@@ -42629,41 +42762,45 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
       }
 
       // =========================================================================
-      // v0.0.31: 8. Task Supervisor (Windchill RV&S 13 — 25 Tracked Fields)
+      // v0.0.32: 8. Task Supervisor (Windchill RV&S 13 — 25 Fields, Bento Cockpit)
       // =========================================================================
       const RVS_TASK_SUPERVISOR_FIELDS = [
-        { key: "Live Item ID", readOnly: true, defaultRequired: false },
-        { key: "Type", readOnly: true, defaultRequired: false },
-        { key: "Summary", readOnly: false, defaultRequired: true },
-        { key: "State", readOnly: false, defaultRequired: true },
-        { key: "Project", readOnly: false, defaultRequired: true },
-        { key: "Assigned User", readOnly: false, defaultRequired: true },
-        { key: "ID", readOnly: true, defaultRequired: false },
-        { key: "SOD Start of Development", readOnly: false, defaultRequired: true },
-        { key: "EOD End of Development", readOnly: false, defaultRequired: true },
-        { key: "Reviewer", readOnly: false, defaultRequired: true },
-        { key: "Review State", readOnly: false, defaultRequired: true },
-        { key: "Description", readOnly: false, defaultRequired: true, multiline: true },
-        { key: "Tester", readOnly: false, defaultRequired: true },
-        { key: "Test State", readOnly: false, defaultRequired: true },
-        { key: "Review Attachment", readOnly: false, defaultRequired: false },
-        { key: "Affected Requirements", readOnly: false, defaultRequired: true },
-        { key: "Task Type", readOnly: false, defaultRequired: true },
-        { key: "Assigned Reviewer", readOnly: false, defaultRequired: true },
-        { key: "Related Tasks", readOnly: false, defaultRequired: false },
-        { key: "Affected Requirement Documents", readOnly: false, defaultRequired: false },
-        { key: "Related Test Session", readOnly: false, defaultRequired: false },
-        { key: "Task related Release", readOnly: false, defaultRequired: true },
-        { key: "Affected Test Suites", readOnly: false, defaultRequired: false },
-        { key: "Relevant Baseline", readOnly: false, defaultRequired: false },
-        { key: "Project Variant", readOnly: false, defaultRequired: true }
+        // Identity (Read-Only Strip)
+        { key: "ID", shortLabel: "ID", group: "identity", readOnly: true, defaultRequired: false },
+        { key: "Live Item ID", shortLabel: "Live Item ID", group: "identity", readOnly: true, defaultRequired: false },
+        { key: "Type", shortLabel: "Type", group: "identity", readOnly: true, defaultRequired: false },
+        // Col 1: Owners & Schedule (8)
+        { key: "Assigned User", shortLabel: "Assigned User", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "SOD Start of Development", shortLabel: "SOD Start", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "EOD End of Development", shortLabel: "EOD End", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "Reviewer", shortLabel: "Reviewer", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "Assigned Reviewer", shortLabel: "Assigned Rev.", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "Review State", shortLabel: "Review State", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "Tester", shortLabel: "Tester", group: "owners", readOnly: false, defaultRequired: true },
+        { key: "Test State", shortLabel: "Test State", group: "owners", readOnly: false, defaultRequired: true },
+        // Col 2: Traceability & Release (8)
+        { key: "Task related Release", shortLabel: "Related Release", group: "trace", readOnly: false, defaultRequired: true },
+        { key: "Relevant Baseline", shortLabel: "Baseline", group: "trace", readOnly: false, defaultRequired: false },
+        { key: "Affected Requirements", shortLabel: "Affected Reqs", group: "trace", readOnly: false, defaultRequired: true },
+        { key: "Affected Requirement Documents", shortLabel: "Req Documents", group: "trace", readOnly: false, defaultRequired: false },
+        { key: "Affected Test Suites", shortLabel: "Test Suites", group: "trace", readOnly: false, defaultRequired: false },
+        { key: "Related Tasks", shortLabel: "Related Tasks", group: "trace", readOnly: false, defaultRequired: false },
+        { key: "Related Test Session", shortLabel: "Test Session", group: "trace", readOnly: false, defaultRequired: false },
+        { key: "Review Attachment", shortLabel: "Review Attach", group: "trace", readOnly: false, defaultRequired: false },
+        // Col 3: Meta & Description (6)
+        { key: "Summary", shortLabel: "Summary", group: "meta", readOnly: false, defaultRequired: true },
+        { key: "State", shortLabel: "State", group: "meta", readOnly: false, defaultRequired: true },
+        { key: "Task Type", shortLabel: "Task Type", group: "meta", readOnly: false, defaultRequired: true },
+        { key: "Project", shortLabel: "Project", group: "meta", readOnly: false, defaultRequired: true },
+        { key: "Project Variant", shortLabel: "Project Variant", group: "meta", readOnly: false, defaultRequired: true },
+        { key: "Description", shortLabel: "Description", group: "desc", readOnly: false, defaultRequired: true, multiline: true }
       ];
 
       const TS_REQ_STORAGE_KEY = "ecu_studio_task_supervisor_req_v1";
       const taskSupervisorState = {
         taskId: "",
         rawOutput: "",
-        filter: "all", // all | missing | required | modified
+        filter: "all", // all | missing | modified
         searchQuery: "",
         originalValues: {},
         editedValues: {},
@@ -42694,6 +42831,24 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
         return /^(?:-|none|n\/a|null|unspecified)$/i.test(s);
       }
 
+      function cleanRvsRichValue(val) {
+        let s = String(val ?? "");
+        if (/<!--\s*MKS HTML\s*-->|<\/?(?:p|div|br|span|font|html|body|ul|ol|li|b|strong|i)\b/i.test(s)) {
+          s = s
+            .replace(/<!--\s*MKS HTML\s*-->/gi, "")
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<\/(?:p|div|li|tr)>/gi, "\n")
+            .replace(/<[^>]+>/g, "")
+            .replace(/&nbsp;/gi, " ")
+            .replace(/&lt;/gi, "<")
+            .replace(/&gt;/gi, ">")
+            .replace(/&amp;/gi, "&")
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;|&apos;/gi, "'");
+        }
+        return s.replace(/\n{3,}/g, "\n\n").trim();
+      }
+
       function parseRvsViewIssueFields(rawText) {
         const values = {};
         RVS_TASK_SUPERVISOR_FIELDS.forEach(f => { values[f.key] = ""; });
@@ -42717,7 +42872,6 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
               values[activeCanonKey] = restVal.trimEnd();
               continue;
             }
-            // Another Windchill RV&S field header ends the previous tracked multi-line field
             if (!/^\s/.test(line) && rawKey.length <= 48 && !/^https?$/i.test(rawKey)) {
               activeCanonKey = "";
               continue;
@@ -42729,7 +42883,7 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
           }
         }
         Object.keys(values).forEach(k => {
-          values[k] = String(values[k] || "").trim();
+          values[k] = cleanRvsRichValue(values[k]);
         });
         return values;
       }
@@ -42771,21 +42925,68 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
         return ["im", "editissue", ...hostArgs, "--batch", ...fieldFlags, cleanId].join(" ");
       }
 
+      function updateTaskSupervisorStatsOnly() {
+        let reqTotal = 0, reqFilled = 0, missingCount = 0, modifiedCount = 0;
+        const grpStats = { owners: [0, 0], trace: [0, 0], meta: [0, 0] };
+        RVS_TASK_SUPERVISOR_FIELDS.forEach(f => {
+          const ov = String(taskSupervisorState.originalValues[f.key] || "");
+          const cv = Object.prototype.hasOwnProperty.call(taskSupervisorState.editedValues, f.key)
+            ? String(taskSupervisorState.editedValues[f.key] ?? "")
+            : ov;
+          const rq = Boolean(taskSupervisorState.requiredMap[f.key]);
+          const em = isTaskSupervisorValueEmpty(cv);
+          if (rq) {
+            reqTotal++;
+            if (!em) reqFilled++;
+            if (em) missingCount++;
+          }
+          if (!f.readOnly && cv !== ov) modifiedCount++;
+          const gKey = f.group === "desc" ? "meta" : f.group;
+          if (grpStats[gKey]) {
+            grpStats[gKey][1]++;
+            if (!em) grpStats[gKey][0]++;
+          }
+        });
+
+        const reqBadge = document.getElementById("badgeTsRequiredStat");
+        if (reqBadge) {
+          reqBadge.textContent = `필수 ${reqFilled}/${reqTotal}`;
+          reqBadge.className = `ts-badge mono ${missingCount > 0 ? "ts-badge-miss" : "ts-badge-ok"}`;
+        }
+        document.querySelectorAll("#view-tasksupervisor [data-ts-filter]").forEach(btn => {
+          const mode = btn.getAttribute("data-ts-filter");
+          btn.classList.toggle("active", mode === taskSupervisorState.filter);
+          if (mode === "missing") btn.textContent = `누락 (${missingCount})`;
+          else if (mode === "modified") btn.textContent = `수정 (${modifiedCount})`;
+          else btn.textContent = `전체 (${RVS_TASK_SUPERVISOR_FIELDS.length})`;
+        });
+        const bOwn = document.getElementById("badgeTsGroupOwners");
+        const bTr = document.getElementById("badgeTsGroupTrace");
+        const bMe = document.getElementById("badgeTsGroupMeta");
+        if (bOwn) bOwn.textContent = `${grpStats.owners[0]}/${grpStats.owners[1]}`;
+        if (bTr) bTr.textContent = `${grpStats.trace[0]}/${grpStats.trace[1]}`;
+        if (bMe) bMe.textContent = `${grpStats.meta[0]}/${grpStats.meta[1]}`;
+
+        const editCli = buildRvsEditIssueCmd(taskSupervisorState.taskId, taskSupervisorState.originalValues, taskSupervisorState.editedValues);
+        const preEdit = document.getElementById("preTsEditCli");
+        if (preEdit) preEdit.textContent = editCli || "(수정된 필드 없음)";
+      }
+
       function renderTaskSupervisorTab() {
-        const tbody = document.getElementById("tsFieldsTableBody");
-        if (!tbody) return;
+        const idStrip = document.getElementById("tsIdentityChips");
+        const gOwners = document.getElementById("tsGroupOwners");
+        const gTrace = document.getElementById("tsGroupTrace");
+        const gMeta = document.getElementById("tsGroupMeta");
+        const gDesc = document.getElementById("tsGroupDesc");
+        if (!gOwners || !gTrace || !gMeta || !gDesc) return;
 
         const idInp = document.getElementById("inpTsTaskId");
         if (idInp && document.activeElement !== idInp && taskSupervisorState.taskId) {
           idInp.value = taskSupervisorState.taskId;
         }
 
-        let reqTotal = 0;
-        let reqFilled = 0;
-        let missingCount = 0;
-        let modifiedCount = 0;
-
-        const rowsData = RVS_TASK_SUPERVISOR_FIELDS.map(f => {
+        const q = String(taskSupervisorState.searchQuery || "").trim().toLowerCase();
+        const buildFieldMeta = (f) => {
           const origVal = String(taskSupervisorState.originalValues[f.key] || "");
           const curVal = Object.prototype.hasOwnProperty.call(taskSupervisorState.editedValues, f.key)
             ? String(taskSupervisorState.editedValues[f.key] ?? "")
@@ -42794,82 +42995,67 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
           const isMod = !f.readOnly && (curVal !== origVal);
           const isEmpty = isTaskSupervisorValueEmpty(curVal);
           const isMissing = isReq && isEmpty;
-          if (isReq) {
-            reqTotal++;
-            if (!isEmpty) reqFilled++;
-          }
-          if (isMissing) missingCount++;
-          if (isMod) modifiedCount++;
           return { ...f, origVal, curVal, isReq, isMod, isEmpty, isMissing };
-        });
+        };
 
-        const reqBadge = document.getElementById("badgeTsRequiredStat");
-        const missBadge = document.getElementById("badgeTsMissingStat");
-        const modBadge = document.getElementById("badgeTsModifiedStat");
-        if (reqBadge) reqBadge.textContent = `필수 ${reqFilled}/${reqTotal}`;
-        if (missBadge) missBadge.textContent = `누락 ${missingCount}`;
-        if (modBadge) modBadge.textContent = `수정 ${modifiedCount}`;
+        const allMeta = RVS_TASK_SUPERVISOR_FIELDS.map(buildFieldMeta);
 
-        document.querySelectorAll("#view-tasksupervisor [data-ts-filter]").forEach(btn => {
-          const mode = btn.getAttribute("data-ts-filter");
-          btn.classList.toggle("active", mode === taskSupervisorState.filter);
-          if (mode === "missing") btn.textContent = `누락만 (${missingCount})`;
-          else if (mode === "required") btn.textContent = `필수만 (${reqTotal})`;
-          else if (mode === "modified") btn.textContent = `수정됨 (${modifiedCount})`;
-          else btn.textContent = `전체 (${RVS_TASK_SUPERVISOR_FIELDS.length})`;
-        });
+        if (idStrip) {
+          const idFields = allMeta.filter(r => r.group === "identity");
+          idStrip.innerHTML = idFields.map(r => (
+            `<span class="ts-meta-chip mono" title="${escapeXml(r.key)}"><span>${escapeXml(r.shortLabel)}</span><strong>${escapeXml(r.curVal || "-")}</strong></span>`
+          )).join("");
+        }
 
-        const q = String(taskSupervisorState.searchQuery || "").trim().toLowerCase();
-        const filtered = rowsData.filter(r => {
+        const matchesFilter = (r) => {
           if (taskSupervisorState.filter === "missing" && !r.isMissing) return false;
-          if (taskSupervisorState.filter === "required" && !r.isReq) return false;
           if (taskSupervisorState.filter === "modified" && !r.isMod) return false;
-          if (q && !r.key.toLowerCase().includes(q) && !r.curVal.toLowerCase().includes(q)) return false;
+          if (q && !r.key.toLowerCase().includes(q) && !r.shortLabel.toLowerCase().includes(q) && !r.curVal.toLowerCase().includes(q)) return false;
           return true;
-        });
+        };
 
-        tbody.innerHTML = filtered.map(r => {
+        const renderCompactRow = (r) => {
           const rowCls = r.isMod ? "ts-row-modified" : (r.isMissing ? "ts-row-missing" : "");
-          let statusBadge = `<span class="ts-badge ts-badge-opt">선택</span>`;
-          if (r.readOnly) {
-            statusBadge = r.isEmpty ? `<span class="ts-badge ts-badge-opt">빈값</span>` : `<span class="ts-badge ts-badge-ro">읽기</span>`;
-          } else if (r.isMod) {
-            statusBadge = `<span class="ts-badge ts-badge-mod">수정됨</span>`;
-          } else if (r.isMissing) {
-            statusBadge = `<span class="ts-badge ts-badge-miss">누락</span>`;
-          } else if (!r.isEmpty) {
-            statusBadge = `<span class="ts-badge ts-badge-ok">OK</span>`;
-          }
+          const dotCls = r.isMod ? "ts-dot-mod" : (r.isMissing ? "ts-dot-miss" : (!r.isEmpty ? "ts-dot-ok" : "ts-dot-opt"));
+          const revBtn = r.isMod
+            ? `<button type="button" class="ts-btn ts-btn-icon" data-ts-revert="${escapeXml(r.key)}" title="원본 값으로 복원">&#8634;</button>`
+            : `<span></span>`;
+          return `<div class="ts-field-row ${rowCls}" data-ts-row="${escapeXml(r.key)}">
+            <input type="checkbox" data-ts-req="${escapeXml(r.key)}" ${r.isReq ? "checked" : ""} title="필수 검증 항목 지정">
+            <span class="ts-field-label mono" title="${escapeXml(r.key)}"><span class="ts-dot ${dotCls}"></span>${escapeXml(r.shortLabel)}</span>
+            <input type="text" data-ts-field="${escapeXml(r.key)}" class="ts-input mono w-full" value="${escapeXml(r.curVal)}" placeholder="${escapeXml(r.key)}">
+            ${revBtn}
+          </div>`;
+        };
 
-          let editorCell = "";
-          if (r.readOnly) {
-            editorCell = `<span class="mono font-bold">${escapeXml(r.curVal || "-")}</span>`;
-          } else if (r.multiline) {
-            editorCell = `<textarea data-ts-field="${escapeXml(r.key)}" rows="2" class="ts-textarea mono w-full" placeholder="${escapeXml(r.key)}...">${escapeXml(r.curVal)}</textarea>`;
-          } else {
-            editorCell = `<input type="text" data-ts-field="${escapeXml(r.key)}" class="ts-input mono w-full" value="${escapeXml(r.curVal)}" placeholder="${escapeXml(r.key)}...">`;
-          }
+        gOwners.innerHTML = allMeta.filter(r => r.group === "owners" && matchesFilter(r)).map(renderCompactRow).join("") || `<div class="text-[11px] mono text-slate-400 py-2 text-center">-</div>`;
+        gTrace.innerHTML = allMeta.filter(r => r.group === "trace" && matchesFilter(r)).map(renderCompactRow).join("") || `<div class="text-[11px] mono text-slate-400 py-2 text-center">-</div>`;
+        gMeta.innerHTML = allMeta.filter(r => r.group === "meta" && matchesFilter(r)).map(renderCompactRow).join("");
 
-          const actionBtn = r.isMod
-            ? `<button type="button" class="ts-btn" data-ts-revert="${escapeXml(r.key)}" title="원래 조회된 값으로 복원">복원</button>`
-            : `<span class="text-[10px] text-slate-500 mono">-</span>`;
+        const descItem = allMeta.find(r => r.group === "desc");
+        if (descItem && matchesFilter(descItem)) {
+          const dRowCls = descItem.isMod ? "ts-row-modified" : (descItem.isMissing ? "ts-row-missing" : "");
+          const dDotCls = descItem.isMod ? "ts-dot-mod" : (descItem.isMissing ? "ts-dot-miss" : (!descItem.isEmpty ? "ts-dot-ok" : "ts-dot-opt"));
+          const dRev = descItem.isMod
+            ? `<button type="button" class="ts-btn ts-btn-icon" data-ts-revert="Description" title="원본 복원">&#8634;</button>`
+            : ``;
+          gDesc.innerHTML = `<div class="ts-desc-box flex flex-col flex-1 p-1.5 rounded ${dRowCls}" data-ts-row="Description">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label class="ts-field-label mono cursor-pointer" title="Description">
+                <input type="checkbox" data-ts-req="Description" ${descItem.isReq ? "checked" : ""} title="필수 검증 항목 지정">
+                <span class="ts-dot ${dDotCls}"></span>Description
+              </label>
+              ${dRev}
+            </div>
+            <textarea data-ts-field="Description" rows="5" class="ts-textarea mono w-full flex-1" placeholder="Description...">${escapeXml(descItem.curVal)}</textarea>
+          </div>`;
+        } else {
+          gDesc.innerHTML = "";
+        }
 
-          return `<tr class="${rowCls}">
-            <td class="text-center">
-              <input type="checkbox" data-ts-req="${escapeXml(r.key)}" ${r.isReq ? "checked" : ""} ${r.readOnly ? "disabled" : ""} title="필수 검증 항목 지정">
-            </td>
-            <td class="mono font-bold" title="${escapeXml(r.key)}">${escapeXml(r.key)}</td>
-            <td class="text-center">${statusBadge}</td>
-            <td>${editorCell}</td>
-            <td class="text-center">${actionBtn}</td>
-          </tr>`;
-        }).join("");
-
-        const editCli = buildRvsEditIssueCmd(taskSupervisorState.taskId, taskSupervisorState.originalValues, taskSupervisorState.editedValues);
-        const preEdit = document.getElementById("preTsEditCli");
         const preRaw = document.getElementById("preTsRawOutput");
-        if (preEdit) preEdit.textContent = editCli || "(수정된 필드 없음)";
         if (preRaw) preRaw.textContent = taskSupervisorState.rawOutput || "(조회된 원본 출력 없음)";
+        updateTaskSupervisorStatsOnly();
       }
 
       function applyParsedTaskSupervisorOutput(rawText, fallbackId = "") {
@@ -42895,20 +43081,66 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
         }
         taskSupervisorState.taskId = rawId;
         const bridgeUrl = (state.utilitySiConfig && state.utilitySiConfig.bridgeUrl) || "http://127.0.0.1:18765";
-        const hostArgs = getRvsHostArgsForSupervisor();
-        const cliArgs = ["im", "viewissue", ...hostArgs, "--batch", rawId];
-        const outTxt = await queryBridgeCliArgs(bridgeUrl, cliArgs, 25000);
-        if (outTxt && outTxt.trim() && !/^error\b/i.test(outTxt.trim())) {
-          applyParsedTaskSupervisorOutput(outTxt, rawId);
-          showToast(`Task #${rawId} 조회 완료 (RV&S 13)`, "success");
+        showToast(`Task #${rawId} 조회 중...`, "info");
+
+        let fetchedText = "";
+        let bridgeReached = false;
+
+        // 1) Primary: proven GET /im/import?id=<ID>&qtype=SINGLE_ISSUE (same endpoint as PTC Import, zero CORS preflight)
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 30000);
+          const url = `${bridgeUrl}/im/import?id=${encodeURIComponent(rawId)}&qtype=SINGLE_ISSUE`;
+          const res = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(tid);
+          bridgeReached = true;
+          if (res.ok) {
+            const txt = await res.text();
+            if (txt && txt.trim()) fetchedText = txt;
+          }
+        } catch (_) {}
+
+        // 2) Fallback: POST /im/query with direct `im viewissue --batch <ID>`
+        if (!fetchedText) {
+          try {
+            const ctrl2 = new AbortController();
+            const tid2 = setTimeout(() => ctrl2.abort(), 25000);
+            const res2 = await fetch(`${bridgeUrl}/im/query`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ args: ["im", "viewissue", "--batch", rawId] }),
+              signal: ctrl2.signal
+            });
+            clearTimeout(tid2);
+            bridgeReached = true;
+            if (res2.ok) {
+              const txt2 = await res2.text();
+              if (txt2 && txt2.trim()) fetchedText = txt2;
+            }
+          } catch (_) {}
+        }
+
+        if (fetchedText && fetchedText.trim()) {
+          applyParsedTaskSupervisorOutput(fetchedText, rawId);
+          const hasAnyField = Object.values(taskSupervisorState.originalValues).some(v => !isTaskSupervisorValueEmpty(v));
+          if (hasAnyField) {
+            showToast(`Task #${rawId} 조회 완료 (RV&S 13)`, "success");
+          } else {
+            document.getElementById("tsRawDrawer")?.classList.remove("hidden");
+            showToast(`응답은 수신했으나 일치 필드가 없습니다. [CLI / 원본]에서 응답을 확인하세요.`, "warn");
+          }
           return;
         }
-        // Bridge offline or empty response -> copy CLI & open paste drawer
+
         const cmd = buildRvsViewIssueCmd(rawId);
         if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
-        const pasteDrawer = document.getElementById("tsPasteDrawer");
-        if (pasteDrawer) pasteDrawer.classList.remove("hidden");
-        showToast(`로컬 브릿지 미응답 — "${cmd}" 복사됨. 출력 붙여넣기 창에 결과를 붙여넣으세요.`, "warn");
+        document.getElementById("tsPasteDrawer")?.classList.remove("hidden");
+        showToast(
+          bridgeReached
+            ? `브릿지는 연결되었으나 Task #${rawId} 결과가 비어 있습니다. ID 또는 RV&S 로그인 상태를 확인하세요.`
+            : `로컬 브릿지(127.0.0.1:18765) 미연결 — "${cmd}" 복사됨. 출력 붙여넣기 창을 이용하세요.`,
+          "warn"
+        );
       }
 
       async function applyTaskSupervisorEditsToRvs() {
@@ -42939,13 +43171,13 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
           }
         } catch (_) {}
         if (navigator.clipboard) navigator.clipboard.writeText(cliCmd).catch(() => {});
-        const rawDrawer = document.getElementById("tsRawDrawer");
-        if (rawDrawer) rawDrawer.classList.remove("hidden");
+        document.getElementById("tsRawDrawer")?.classList.remove("hidden");
         renderTaskSupervisorTab();
         showToast("로컬 브릿지 미연결 — im editissue CLI 명령어를 클립보드에 복사했습니다.", "warn");
       }
 
       function initTaskSupervisorEvents() {
+        const viewEl = document.getElementById("view-tasksupervisor");
         const idInp = document.getElementById("inpTsTaskId");
         if (idInp) {
           idInp.addEventListener("input", () => {
@@ -43013,43 +43245,24 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
           });
         });
 
-        const tbody = document.getElementById("tsFieldsTableBody");
-        if (tbody) {
-          tbody.addEventListener("input", (e) => {
+        if (viewEl) {
+          viewEl.addEventListener("input", (e) => {
             const el = e.target;
             const fieldKey = el && el.getAttribute && el.getAttribute("data-ts-field");
             if (!fieldKey) return;
             taskSupervisorState.editedValues[fieldKey] = el.value;
-            // Lightweight status & CLI update without losing input focus
             const origVal = String(taskSupervisorState.originalValues[fieldKey] || "");
             const isMod = el.value !== origVal;
-            const tr = el.closest("tr");
-            if (tr) {
+            const row = el.closest("[data-ts-row]");
+            if (row) {
               const isReq = Boolean(taskSupervisorState.requiredMap[fieldKey]);
               const isMissing = isReq && isTaskSupervisorValueEmpty(el.value);
-              tr.className = isMod ? "ts-row-modified" : (isMissing ? "ts-row-missing" : "");
+              row.classList.toggle("ts-row-modified", isMod);
+              row.classList.toggle("ts-row-missing", !isMod && isMissing);
             }
-            const editCli = buildRvsEditIssueCmd(taskSupervisorState.taskId, taskSupervisorState.originalValues, taskSupervisorState.editedValues);
-            const preEdit = document.getElementById("preTsEditCli");
-            if (preEdit) preEdit.textContent = editCli || "(수정된 필드 없음)";
-            // Update KPI counts
-            let reqT = 0, reqF = 0, missC = 0, modC = 0;
-            RVS_TASK_SUPERVISOR_FIELDS.forEach(f => {
-              const ov = String(taskSupervisorState.originalValues[f.key] || "");
-              const cv = Object.prototype.hasOwnProperty.call(taskSupervisorState.editedValues, f.key) ? String(taskSupervisorState.editedValues[f.key] ?? "") : ov;
-              const rq = Boolean(taskSupervisorState.requiredMap[f.key]);
-              const em = isTaskSupervisorValueEmpty(cv);
-              if (rq) { reqT++; if (!em) reqF++; if (em) missC++; }
-              if (!f.readOnly && cv !== ov) modC++;
-            });
-            const reqB = document.getElementById("badgeTsRequiredStat");
-            const missB = document.getElementById("badgeTsMissingStat");
-            const modB = document.getElementById("badgeTsModifiedStat");
-            if (reqB) reqB.textContent = `필수 ${reqF}/${reqT}`;
-            if (missB) missB.textContent = `누락 ${missC}`;
-            if (modB) modB.textContent = `수정 ${modC}`;
+            updateTaskSupervisorStatsOnly();
           });
-          tbody.addEventListener("change", (e) => {
+          viewEl.addEventListener("change", (e) => {
             const el = e.target;
             const reqKey = el && el.getAttribute && el.getAttribute("data-ts-req");
             if (reqKey) {
@@ -43060,7 +43273,7 @@ function updateSignalAutocompleteFromEditor(editorId = "tcScriptInput", fromInpu
               renderTaskSupervisorTab();
             }
           });
-          tbody.addEventListener("click", (e) => {
+          viewEl.addEventListener("click", (e) => {
             const btn = e.target && e.target.closest ? e.target.closest("[data-ts-revert]") : null;
             if (!btn) return;
             const key = btn.getAttribute("data-ts-revert");
